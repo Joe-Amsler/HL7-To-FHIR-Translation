@@ -9,6 +9,11 @@
   <ItemGroup>
     <!-- Vocabulary ConceptMaps from the HL7 v2-to-FHIR IG 1.0.0 package (CC0), loaded at runtime. -->
     <EmbeddedResource Include="..\..\ig\hl7.fhir.uv.v2mappings-1.0.0\ConceptMap-table-*.json" LogicalName="ig.%(Filename)%(Extension)" />
+    <!-- Segment maps: field names, v2 data types and IG coverage hints for the translation report. -->
+    <EmbeddedResource Include="..\..\ig\hl7.fhir.uv.v2mappings-1.0.0\ConceptMap-segment-*.json" LogicalName="ig.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Terminology\Data\tho-v2-codesystems.txt" LogicalName="tho-v2-codesystems.txt" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="V2Fhir.Core.Tests" />

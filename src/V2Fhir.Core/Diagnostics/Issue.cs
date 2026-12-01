@@ -57,6 +57,7 @@ public static class IssueCodes
     public const string RequiredSourceMissing = "map.required-source-missing";
     public const string NullFlavorUsed = "map.nullflavor-used";
     public const string UnmappedCode = "map.unmapped-code";
+    public const string UnknownCodingSystem = "map.unknown-coding-system";
     public const string UnresolvedIdentifierSystem = "map.unresolved-identifier-system";
     public const string NoStableIdentity = "map.no-stable-identity";
     public const string RepetitionDropped = "map.repetition-beyond-fhir-cardinality";

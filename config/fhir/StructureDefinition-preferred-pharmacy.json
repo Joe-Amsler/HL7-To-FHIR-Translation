@@ -1,0 +1,25 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "preferred-pharmacy",
+  "url": "https://fhir.example-hospital.test/StructureDefinition/preferred-pharmacy",
+  "version": "0.1.0",
+  "name": "PreferredPharmacy",
+  "title": "Preferred pharmacy (example site Z-segment ZPI-2)",
+  "status": "draft",
+  "description": "Example site extension carrying the patient's preferred pharmacy name from the site-defined ZPI segment. Published so that validators can check output that uses it.",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [ { "type": "element", "expression": "Patient" } ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      { "id": "Extension", "path": "Extension", "short": "Preferred pharmacy", "definition": "The patient's preferred pharmacy, as sent by the site in ZPI-2.", "max": "1" },
+      { "id": "Extension.extension", "path": "Extension.extension", "max": "0" },
+      { "id": "Extension.url", "path": "Extension.url", "fixedUri": "https://fhir.example-hospital.test/StructureDefinition/preferred-pharmacy" },
+      { "id": "Extension.value[x]", "path": "Extension.value[x]", "min": 1, "type": [ { "code": "string" } ] }
+    ]
+  }
+}
