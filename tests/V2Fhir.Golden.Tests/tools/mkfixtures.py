@@ -121,3 +121,20 @@ print("ok")
 
 # no site time zone configured (uses the sidecar profile no_site_timezone.profile.json)
 w("no_site_timezone.hl7", msg(MSH("NTZ0001"), EVN, PID(), PV1({44:"20260115080000"})))
+
+# comprehensive: exercises every IG row implemented in M1 that the other fixtures do not (see IgCoverageTests)
+w("comprehensive.hl7", msg(
+  MSH("CMP0001", extra={4:"EXFAC", 12:"2.8", 17:"USA", 22:"EXAMPLE HOSPITAL^^EXORG01^^^EXFAC^XX"}),
+  seg("EVN", {1:"A01", 2:"20260115082900-0500", 4:"01^Patient request^HL70062", 5:"EXDOC1^TESTCLERK^CARL^^^^^^EXDOC", 7:"EXFAC"}),
+  PID({2:"EXT9001^^^EXHOSP^PI", 3:"MRN50001^^^EXHOSP^MR", 4:"ALT5001^^^EXHOSP^PI",
+       5:"TESTPATIENT^EPSILON^^^^^L", 6:"TESTMAIDEN^E", 7:"19850607", 8:"F",
+       11:"5 ELM ST^^SALEM^MA^01970^USA^H", 12:"ESSEX",
+       14:"^WPN^PH^^^978^5550133", 17:"CAT^Roman Catholic^HL70006", 20:"S99954321^MA^20300606",
+       23:"SALEM GENERAL", 24:"Y", 25:"2", 26:"USA^United States^ISO3166_1", 28:"USA^United States^ISO3166_1",
+       40:"^PRS^CP^^^978^5550144"}),
+  PV1({2:"I", 3:"5EAST^501^B^EXFAC", 5:"PRE6001^^^EXVISIT^VN", 6:"ED^1^A^EXFAC", 7:"EXDOC2^TESTDOCTOR^DANA^^^DR^^^EXDOC",
+       9:"EXDOC4^CONSULT^CORA^^^DR^^^EXDOC", 11:"XRAY^1^^EXFAC", 13:"R^Readmission^HL70092",
+       15:"A6^Ambulatory^HL70009", 16:"VIP^Very important^99VIP", 19:"VN6001^^^EXVISIT^VN",
+       36:"01^Discharged home^99DISP", 38:"H^Halal^99DIET", 40:"O^Occupied^HL70116",
+       42:"6WEST^601^A^EXFAC", 44:"20260115080000-0500", 45:"20260118120000-0500",
+       50:"ALTVN6001^^^EXVISIT^VN", 52:"EXDOC5^PART^PAT^^^DR^^^EXDOC"})))

@@ -223,9 +223,14 @@
         "serviceType": {
           "coding": [
             {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/originalText",
+                  "valueString": "Cardiology"
+                }
+              ],
               "system": "https://fhir.example-hospital.test/CodeSystem/hospital-service",
-              "code": "CARD",
-              "display": "Cardiology"
+              "code": "CARD"
             }
           ]
         },

@@ -263,6 +263,12 @@ public static class MshMapper
         {
             var id = new Identifier { Value = value };
             IdentifierConverter.ApplyAssigningAuthority(ctx, id, xon.Comp(6), $"{path}(Organization).identifier");
+            if (xon.Comp(7).HasValue)
+            {
+                var code = CodeConverter.TranslateCode(ctx, xon.Comp(7), $"{path}(Organization).identifier.type", "table-hl70203-to-v2-0203", Terminology.CodingSystems.V2Table(203));
+                if (code is not null) id.Type = new CodeableConcept(Terminology.CodingSystems.V2Table(203), code);
+            }
+
             org.Identifier.Add(id);
         }
 

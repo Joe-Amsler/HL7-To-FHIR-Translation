@@ -516,7 +516,7 @@
       "length": 10,
       "status": "mapped",
       "fhirPaths": [
-        "Encounter.serviceType.coding[1].display"
+        "Encounter.serviceType.coding[1].extension(originalText)"
       ],
       "igMaps": [
         "datatype-cwe-to-codeableconcept"

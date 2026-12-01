@@ -227,7 +227,9 @@ public class CweTests
         Assert.Equal("http://terminology.hl7.org/CodeSystem/v3-MaritalStatus", cc.Coding[0].System);
         Assert.Equal("M", cc.Coding[0].Code);
         Assert.Equal("http://terminology.hl7.org/CodeSystem/v2-0002", cc.Coding[1].System);
-        Assert.Equal("Married", cc.Coding[1].Display);
+        // MD-028: sender text is not asserted as the code system's display; it is kept as originalText on the coding.
+        Assert.Null(cc.Coding[1].Display);
+        Assert.Equal("Married", cc.Coding[1].GetStringExtension(CodeConverter.OriginalTextUrl));
     }
 
     [Fact]

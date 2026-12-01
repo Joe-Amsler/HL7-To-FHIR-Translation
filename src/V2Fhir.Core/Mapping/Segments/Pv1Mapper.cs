@@ -155,8 +155,15 @@ public static class Pv1Mapper
         // IG: PV1-40 bed status → location[1] Location.operationalStatus, if PV1-3.2 or PV1-3.3 is valued.
         if (bedStatus is not null && (V2Read.Valued(pl, 2) || V2Read.Valued(pl, 3)))
         {
-            var code = CodeConverter.TranslateCode(ctx, bedStatus.Rep(1).Comp(1), $"{path}.location(Location.operationalStatus)", "table-hl70116-to-v2-0116", CodingSystems.V2Table(116));
-            if (code is not null) ((Location)loc.Resource).OperationalStatus = new Coding(CodingSystems.V2Table(116), code);
+            // PV1-40 is IS before v2.7 and CWE after: CWE.2 is the display; CWE.3 is consumed if it names table 0116.
+            var bs = bedStatus.Rep(1);
+            var code = CodeConverter.TranslateCode(ctx, bs.Comp(1), $"{path}.location(Location.operationalStatus)", "table-hl70116-to-v2-0116", CodingSystems.V2Table(116));
+            if (code is not null)
+            {
+                var opStatus = new Coding(CodingSystems.V2Table(116), code) { Display = V2Read.Take(ctx, bs, 2, $"{path}.location(Location.operationalStatus).display", Ig) };
+                if (V2Read.Peek(bs, 3) is "HL70116") V2Read.Take(ctx, bs, 3, $"{path}.location(Location.operationalStatus).system", Ig);
+                ((Location)loc.Resource).OperationalStatus = opStatus;
+            }
         }
     }
 

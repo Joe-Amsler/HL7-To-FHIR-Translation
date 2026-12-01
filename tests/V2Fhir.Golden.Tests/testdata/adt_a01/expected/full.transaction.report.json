@@ -933,7 +933,7 @@
       "length": 7,
       "status": "mapped",
       "fhirPaths": [
-        "Patient.maritalStatus.coding[1].display"
+        "Patient.maritalStatus.coding[1].extension(originalText)"
       ],
       "igMaps": [
         "datatype-cwe-to-codeableconcept"

@@ -86,13 +86,32 @@ public class BehaviourTests
         {
             var files = GoldenHarness.Produce(fixture, sink);
             var values = SensitiveValues(Path.Combine(GoldenHarness.TestData, fixture));
-            var reports = string.Join('\n', files.Where(f => f.Key.EndsWith(".report.json", StringComparison.Ordinal)).Select(f => f.Value));
+            var reports = string.Join('\n', files.Where(f => f.Key.EndsWith(".report.json", StringComparison.Ordinal)).Select(f => WithoutConstants(f.Value)));
             leaks.AddRange(values.Where(v => reports.Contains(v, StringComparison.Ordinal)).Select(v => $"{fixture} report: {v.Length} chars"));
             leaks.AddRange(values.Where(v => sink.Text.Contains(v, StringComparison.Ordinal)).Select(v => $"{fixture} log: {v.Length} chars"));
         }
 
         Assert.True(sink.Text.Length > 0, "expected the pipeline to log something");
         Assert.Empty(leaks);
+    }
+
+    /// <summary>
+    /// Removes report properties whose content is defined by code or the IG, not by the message (IG field names, FHIR
+    /// paths, IG map ids), so a value that happens to equal such a constant (e.g. "PART") is not a false positive.
+    /// Free-text properties such as detail and reason stay in, because that is where a leak would show up.
+    /// </summary>
+    private static string WithoutConstants(string reportJson)
+    {
+        var node = System.Text.Json.Nodes.JsonNode.Parse(reportJson)!;
+        foreach (var f in node["fields"]!.AsArray())
+        {
+            var o = f!.AsObject();
+            o.Remove("fieldName");
+            o.Remove("fhirPaths");
+            o.Remove("igMaps");
+        }
+
+        return node.ToJsonString();
     }
 
     /// <summary>Every decoded leaf value of 4+ characters, except MSH-9 (message type is deliberately reported).</summary>

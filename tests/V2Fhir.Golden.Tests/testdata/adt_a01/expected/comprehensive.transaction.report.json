@@ -1,0 +1,1929 @@
+{
+  "messageIndex": 0,
+  "messageHash": "c2cac0baae288777",
+  "messageType": "ADT^A01",
+  "igMessageMap": "message-adt-a01-to-bundle",
+  "outputMode": "transaction",
+  "outcome": "successWithWarnings",
+  "summary": {
+    "populated": 136,
+    "mapped": 122,
+    "ignored": 9,
+    "explicitNull": 0,
+    "unmapped": 5,
+    "errors": 0,
+    "warnings": 4
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "map.no-stable-identity",
+      "stage": "map",
+      "position": "MSH[1]-6[1]",
+      "detail": "Organization has no identifier with a system; transaction will create it unconditionally"
+    },
+    {
+      "severity": "information",
+      "code": "map.no-stable-identity",
+      "stage": "map",
+      "position": "PV1[1]-3[1]",
+      "detail": "Locations have no identifier system; transaction will create them unconditionally (MD-010)"
+    },
+    {
+      "severity": "information",
+      "code": "map.no-stable-identity",
+      "stage": "map",
+      "position": "PV1[1]-6[1]",
+      "detail": "Locations have no identifier system; transaction will create them unconditionally (MD-010)"
+    },
+    {
+      "severity": "information",
+      "code": "map.no-stable-identity",
+      "stage": "map",
+      "position": "PV1[1]-11[1]",
+      "detail": "Locations have no identifier system; transaction will create them unconditionally (MD-010)"
+    },
+    {
+      "severity": "information",
+      "code": "map.no-stable-identity",
+      "stage": "map",
+      "position": "PV1[1]-42[1]",
+      "detail": "Locations have no identifier system; transaction will create them unconditionally (MD-010)"
+    },
+    {
+      "severity": "warning",
+      "code": "map.unknown-coding-system",
+      "stage": "map",
+      "position": "PV1[1]-16[1].3.1",
+      "detail": "coding system name has no known URI (built-in table 0396 subset, HL7 Terminology, or site codingSystems); coding written without a system"
+    },
+    {
+      "severity": "warning",
+      "code": "map.unknown-coding-system",
+      "stage": "map",
+      "position": "PV1[1]-36[1].3.1",
+      "detail": "coding system name has no known URI (built-in table 0396 subset, HL7 Terminology, or site codingSystems); coding written without a system"
+    },
+    {
+      "severity": "warning",
+      "code": "map.unknown-coding-system",
+      "stage": "map",
+      "position": "PV1[1]-38[1].3.1",
+      "detail": "coding system name has no known URI (built-in table 0396 subset, HL7 Terminology, or site codingSystems); coding written without a system"
+    }
+  ],
+  "unhandledSegments": [],
+  "fields": [
+    {
+      "position": "MSH[1]-1[1].1.1",
+      "field": "MSH-1",
+      "length": 1,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "field separator: defines the encoding, not content"
+    },
+    {
+      "position": "MSH[1]-2[1].1.1",
+      "field": "MSH-2",
+      "length": 4,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "encoding characters: define the encoding, not content"
+    },
+    {
+      "position": "MSH[1]-3[1].1.1",
+      "field": "MSH-3",
+      "fieldName": "Sending Application",
+      "dataType": "HD",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.source.name"
+      ],
+      "igMaps": [
+        "datatype-hd-endpoint-to-messageheader-source"
+      ]
+    },
+    {
+      "position": "MSH[1]-4[1].1.1",
+      "field": "MSH-4",
+      "fieldName": "Sending Facility",
+      "dataType": "HD",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.sender(Organization).identifier[1].value"
+      ],
+      "igMaps": [
+        "datatype-hd-to-organization"
+      ]
+    },
+    {
+      "position": "MSH[1]-5[1].1.1",
+      "field": "MSH-5",
+      "fieldName": "Receiving Application",
+      "dataType": "HD",
+      "length": 6,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.destination.name"
+      ],
+      "igMaps": [
+        "datatype-hd-endpoint-to-messageheader-destination"
+      ]
+    },
+    {
+      "position": "MSH[1]-6[1].1.1",
+      "field": "MSH-6",
+      "fieldName": "Receiving Facility",
+      "dataType": "HD",
+      "length": 9,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.destination.receiver(Organization).identifier[1].value"
+      ],
+      "igMaps": [
+        "datatype-hd-to-organization"
+      ]
+    },
+    {
+      "position": "MSH[1]-7[1].1.1",
+      "field": "MSH-7",
+      "fieldName": "Date/Time of Message",
+      "dataType": "DTM",
+      "length": 19,
+      "status": "mapped",
+      "fhirPaths": [
+        "Bundle.timestamp"
+      ],
+      "igMaps": [
+        "segment-msh-to-bundle"
+      ]
+    },
+    {
+      "position": "MSH[1]-9[1].1.1",
+      "field": "MSH-9",
+      "fieldName": "Message Type",
+      "dataType": "MSG",
+      "length": 3,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "message code is implied by the trigger event (MD-023)"
+    },
+    {
+      "position": "MSH[1]-9[1].2.1",
+      "field": "MSH-9",
+      "fieldName": "Message Type",
+      "dataType": "MSG",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.eventCoding.code"
+      ],
+      "igMaps": [
+        "datatype-msg-to-coding"
+      ]
+    },
+    {
+      "position": "MSH[1]-9[1].3.1",
+      "field": "MSH-9",
+      "fieldName": "Message Type",
+      "dataType": "MSG",
+      "length": 7,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "message structure is implied by the trigger event and IG message map (MD-023)"
+    },
+    {
+      "position": "MSH[1]-10[1].1.1",
+      "field": "MSH-10",
+      "fieldName": "Message Control ID",
+      "dataType": "ST",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Bundle.identifier.value"
+      ],
+      "igMaps": [
+        "segment-msh-to-bundle"
+      ]
+    },
+    {
+      "position": "MSH[1]-11[1].1.1",
+      "field": "MSH-11",
+      "fieldName": "Processing ID",
+      "dataType": "PT",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.meta.tag[1].code"
+      ],
+      "igMaps": [
+        "datatype-pt-to-meta"
+      ]
+    },
+    {
+      "position": "MSH[1]-12[1].1.1",
+      "field": "MSH-12",
+      "length": 3,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "v2 version: no FHIR target in IG 1.0.0; the FHIR output is version-independent"
+    },
+    {
+      "position": "MSH[1]-17[1].1.1",
+      "field": "MSH-17",
+      "fieldName": "Country Code",
+      "dataType": "ID",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.sender(Organization.address.country)"
+      ],
+      "igMaps": [
+        "segment-msh-to-messageheader"
+      ]
+    },
+    {
+      "position": "MSH[1]-22[1].1.1",
+      "field": "MSH-22",
+      "fieldName": "Sending Responsible Organization",
+      "dataType": "XON",
+      "length": 16,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.responsible(Organization).name"
+      ],
+      "igMaps": [
+        "datatype-xon-to-organization"
+      ]
+    },
+    {
+      "position": "MSH[1]-22[1].3.1",
+      "field": "MSH-22",
+      "fieldName": "Sending Responsible Organization",
+      "dataType": "XON",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.responsible(Organization).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-xon-to-organization"
+      ]
+    },
+    {
+      "position": "MSH[1]-22[1].6.1",
+      "field": "MSH-22",
+      "fieldName": "Sending Responsible Organization",
+      "dataType": "XON",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.responsible(Organization).identifier.system"
+      ],
+      "igMaps": [
+        "datatype-hd-to-uri"
+      ]
+    },
+    {
+      "position": "MSH[1]-22[1].7.1",
+      "field": "MSH-22",
+      "fieldName": "Sending Responsible Organization",
+      "dataType": "XON",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.responsible(Organization).identifier.type"
+      ],
+      "igMaps": [
+        "table-hl70203-to-v2-0203"
+      ]
+    },
+    {
+      "position": "EVN[1]-1[1].1.1",
+      "field": "EVN-1",
+      "length": 3,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "EVN-1 event type code is retained for backward compatibility only and duplicates MSH-9.2"
+    },
+    {
+      "position": "EVN[1]-2[1].1.1",
+      "field": "EVN-2",
+      "fieldName": "Recorded Date/Time",
+      "dataType": "DTM",
+      "length": 19,
+      "status": "mapped",
+      "fhirPaths": [
+        "Provenance.recorded"
+      ],
+      "igMaps": [
+        "segment-evn-to-provenance"
+      ]
+    },
+    {
+      "position": "EVN[1]-4[1].1.1",
+      "field": "EVN-4",
+      "fieldName": "Event Reason Code",
+      "dataType": "CWE",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Provenance.reason.coding[1].code"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "EVN[1]-4[1].2.1",
+      "field": "EVN-4",
+      "fieldName": "Event Reason Code",
+      "dataType": "CWE",
+      "length": 15,
+      "status": "mapped",
+      "fhirPaths": [
+        "Provenance.reason.coding[1].extension(originalText)"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "EVN[1]-4[1].3.1",
+      "field": "EVN-4",
+      "fieldName": "Event Reason Code",
+      "dataType": "CWE",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Provenance.reason.coding[1].system"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "EVN[1]-5[1].1.1",
+      "field": "EVN-5",
+      "fieldName": "Operator ID",
+      "dataType": "XCN",
+      "length": 6,
+      "status": "mapped",
+      "fhirPaths": [
+        "Provenance.agent.who(Practitioner).identifier[1].value"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "EVN[1]-5[1].2.1",
+      "field": "EVN-5",
+      "fieldName": "Operator ID",
+      "dataType": "XCN",
+      "length": 9,
+      "status": "mapped",
+      "fhirPaths": [
+        "Provenance.agent.who(Practitioner).name.family"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "EVN[1]-5[1].3.1",
+      "field": "EVN-5",
+      "fieldName": "Operator ID",
+      "dataType": "XCN",
+      "length": 4,
+      "status": "mapped",
+      "fhirPaths": [
+        "Provenance.agent.who(Practitioner).name.given[1]"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "EVN[1]-5[1].9.1",
+      "field": "EVN-5",
+      "fieldName": "Operator ID",
+      "dataType": "XCN",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Provenance.agent.who(Practitioner).identifier[1].system"
+      ],
+      "igMaps": [
+        "datatype-hd-to-uri"
+      ]
+    },
+    {
+      "position": "EVN[1]-7[1].1.1",
+      "field": "EVN-7",
+      "fieldName": "Event Facility",
+      "dataType": "HD",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Provenance.location(Location).name"
+      ],
+      "igMaps": [
+        "datatype-hd-to-location"
+      ]
+    },
+    {
+      "position": "PID[1]-1[1].1.1",
+      "field": "PID-1",
+      "length": 1,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "set ID: segment sequence number, no FHIR meaning"
+    },
+    {
+      "position": "PID[1]-2[1].1.1",
+      "field": "PID-2",
+      "fieldName": "Patient ID",
+      "dataType": "CX",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.identifier.value"
+      ],
+      "igMaps": [
+        "datatype-cx-to-identifier"
+      ]
+    },
+    {
+      "position": "PID[1]-2[1].4.1",
+      "field": "PID-2",
+      "fieldName": "Patient ID",
+      "dataType": "CX",
+      "length": 6,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.identifier.system"
+      ],
+      "igMaps": [
+        "datatype-hd-to-uri"
+      ]
+    },
+    {
+      "position": "PID[1]-2[1].5.1",
+      "field": "PID-2",
+      "fieldName": "Patient ID",
+      "dataType": "CX",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.identifier.type.coding.code"
+      ],
+      "igMaps": [
+        "table-hl70203-to-v2-0203"
+      ]
+    },
+    {
+      "position": "PID[1]-3[1].1.1",
+      "field": "PID-3",
+      "fieldName": "Patient Identifier List",
+      "dataType": "CX",
+      "length": 8,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.identifier.value"
+      ],
+      "igMaps": [
+        "datatype-cx-to-identifier"
+      ]
+    },
+    {
+      "position": "PID[1]-3[1].4.1",
+      "field": "PID-3",
+      "fieldName": "Patient Identifier List",
+      "dataType": "CX",
+      "length": 6,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.identifier.system"
+      ],
+      "igMaps": [
+        "datatype-hd-to-uri"
+      ]
+    },
+    {
+      "position": "PID[1]-3[1].5.1",
+      "field": "PID-3",
+      "fieldName": "Patient Identifier List",
+      "dataType": "CX",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.identifier.type.coding.code"
+      ],
+      "igMaps": [
+        "table-hl70203-to-v2-0203"
+      ]
+    },
+    {
+      "position": "PID[1]-4[1].1.1",
+      "field": "PID-4",
+      "fieldName": "Alternate Patient ID - PID",
+      "dataType": "CX",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.identifier.value"
+      ],
+      "igMaps": [
+        "datatype-cx-to-identifier"
+      ]
+    },
+    {
+      "position": "PID[1]-4[1].4.1",
+      "field": "PID-4",
+      "fieldName": "Alternate Patient ID - PID",
+      "dataType": "CX",
+      "length": 6,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.identifier.system"
+      ],
+      "igMaps": [
+        "datatype-hd-to-uri"
+      ]
+    },
+    {
+      "position": "PID[1]-4[1].5.1",
+      "field": "PID-4",
+      "fieldName": "Alternate Patient ID - PID",
+      "dataType": "CX",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.identifier.type.coding.code"
+      ],
+      "igMaps": [
+        "table-hl70203-to-v2-0203"
+      ]
+    },
+    {
+      "position": "PID[1]-5[1].1.1",
+      "field": "PID-5",
+      "fieldName": "Patient Name",
+      "dataType": "XPN",
+      "length": 11,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.name.family"
+      ],
+      "igMaps": [
+        "datatype-xpn-to-humanname"
+      ]
+    },
+    {
+      "position": "PID[1]-5[1].2.1",
+      "field": "PID-5",
+      "fieldName": "Patient Name",
+      "dataType": "XPN",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.name.given[1]"
+      ],
+      "igMaps": [
+        "datatype-xpn-to-humanname"
+      ]
+    },
+    {
+      "position": "PID[1]-5[1].7.1",
+      "field": "PID-5",
+      "fieldName": "Patient Name",
+      "dataType": "XPN",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.name.use"
+      ],
+      "igMaps": [
+        "table-hl70200-to-name-use"
+      ]
+    },
+    {
+      "position": "PID[1]-6[1].1.1",
+      "field": "PID-6",
+      "fieldName": "Mother's Maiden Name",
+      "dataType": "XPN",
+      "length": 10,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.extension(patient-mothersMaidenName)"
+      ],
+      "igMaps": [
+        "segment-pid-to-patient"
+      ]
+    },
+    {
+      "position": "PID[1]-6[1].2.1",
+      "field": "PID-6",
+      "fieldName": "Mother's Maiden Name",
+      "dataType": "XPN",
+      "length": 1,
+      "status": "unmapped",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "no mapping implemented for this position; IG maps this field in: segment-pid-to-patient"
+    },
+    {
+      "position": "PID[1]-7[1].1.1",
+      "field": "PID-7",
+      "fieldName": "Date/Time of Birth",
+      "dataType": "DTM",
+      "length": 8,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.birthDate"
+      ],
+      "igMaps": [
+        "segment-pid-to-patient"
+      ]
+    },
+    {
+      "position": "PID[1]-8[1].1.1",
+      "field": "PID-8",
+      "fieldName": "Administrative Sex",
+      "dataType": "CWE",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.gender"
+      ],
+      "igMaps": [
+        "table-hl70001-to-administrative-gender"
+      ]
+    },
+    {
+      "position": "PID[1]-11[1].1.1",
+      "field": "PID-11",
+      "fieldName": "Patient Address",
+      "dataType": "XAD",
+      "length": 8,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.address.line"
+      ],
+      "igMaps": [
+        "datatype-xad-to-address"
+      ]
+    },
+    {
+      "position": "PID[1]-11[1].3.1",
+      "field": "PID-11",
+      "fieldName": "Patient Address",
+      "dataType": "XAD",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.address.city"
+      ],
+      "igMaps": [
+        "datatype-xad-to-address"
+      ]
+    },
+    {
+      "position": "PID[1]-11[1].4.1",
+      "field": "PID-11",
+      "fieldName": "Patient Address",
+      "dataType": "XAD",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.address.state"
+      ],
+      "igMaps": [
+        "datatype-xad-to-address"
+      ]
+    },
+    {
+      "position": "PID[1]-11[1].5.1",
+      "field": "PID-11",
+      "fieldName": "Patient Address",
+      "dataType": "XAD",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.address.postalCode"
+      ],
+      "igMaps": [
+        "datatype-xad-to-address"
+      ]
+    },
+    {
+      "position": "PID[1]-11[1].6.1",
+      "field": "PID-11",
+      "fieldName": "Patient Address",
+      "dataType": "XAD",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.address.country"
+      ],
+      "igMaps": [
+        "datatype-xad-to-address"
+      ]
+    },
+    {
+      "position": "PID[1]-11[1].7.1",
+      "field": "PID-11",
+      "fieldName": "Patient Address",
+      "dataType": "XAD",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.address.use"
+      ],
+      "igMaps": [
+        "table-hl70190-to-address-use"
+      ]
+    },
+    {
+      "position": "PID[1]-12[1].1.1",
+      "field": "PID-12",
+      "fieldName": "County Code",
+      "dataType": "ID",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.address.district"
+      ],
+      "igMaps": [
+        "segment-pid-to-patient"
+      ]
+    },
+    {
+      "position": "PID[1]-14[1].2.1",
+      "field": "PID-14",
+      "fieldName": "Phone Number - Business",
+      "dataType": "XTN",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.telecom.use"
+      ],
+      "igMaps": [
+        "table-hl70201-to-contact-point-use"
+      ]
+    },
+    {
+      "position": "PID[1]-14[1].3.1",
+      "field": "PID-14",
+      "fieldName": "Phone Number - Business",
+      "dataType": "XTN",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.telecom.system"
+      ],
+      "igMaps": [
+        "table-hl70202-to-contact-point-system"
+      ]
+    },
+    {
+      "position": "PID[1]-14[1].6.1",
+      "field": "PID-14",
+      "fieldName": "Phone Number - Business",
+      "dataType": "XTN",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.telecom.value.extension(contactpoint-area)"
+      ],
+      "igMaps": [
+        "datatype-xtn-to-contactpoint"
+      ]
+    },
+    {
+      "position": "PID[1]-14[1].7.1",
+      "field": "PID-14",
+      "fieldName": "Phone Number - Business",
+      "dataType": "XTN",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.telecom.value.extension(contactpoint-local)"
+      ],
+      "igMaps": [
+        "datatype-xtn-to-contactpoint"
+      ]
+    },
+    {
+      "position": "PID[1]-17[1].1.1",
+      "field": "PID-17",
+      "fieldName": "Religion",
+      "dataType": "CWE",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.extension(patient-religion).coding[1].code"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PID[1]-17[1].2.1",
+      "field": "PID-17",
+      "fieldName": "Religion",
+      "dataType": "CWE",
+      "length": 14,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.extension(patient-religion).coding[1].extension(originalText)"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PID[1]-17[1].3.1",
+      "field": "PID-17",
+      "fieldName": "Religion",
+      "dataType": "CWE",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.extension(patient-religion).coding[1].system"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PID[1]-20[1].1.1",
+      "field": "PID-20",
+      "fieldName": "Driver's License Number - Patient",
+      "dataType": "DLN",
+      "length": 9,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.identifier.value"
+      ],
+      "igMaps": [
+        "datatype-dln-to-identifier"
+      ]
+    },
+    {
+      "position": "PID[1]-20[1].2.1",
+      "field": "PID-20",
+      "fieldName": "Driver's License Number - Patient",
+      "dataType": "DLN",
+      "length": 2,
+      "status": "unmapped",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "no mapping implemented for this position; IG maps this field in: segment-pid-to-patient"
+    },
+    {
+      "position": "PID[1]-20[1].3.1",
+      "field": "PID-20",
+      "fieldName": "Driver's License Number - Patient",
+      "dataType": "DLN",
+      "length": 8,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.identifier.period.end"
+      ],
+      "igMaps": [
+        "datatype-dln-to-identifier"
+      ]
+    },
+    {
+      "position": "PID[1]-23[1].1.1",
+      "field": "PID-23",
+      "fieldName": "Birth Place",
+      "dataType": "ST",
+      "length": 13,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.extension(patient-birthPlace).valueAddress.text"
+      ],
+      "igMaps": [
+        "segment-pid-to-patient"
+      ]
+    },
+    {
+      "position": "PID[1]-24[1].1.1",
+      "field": "PID-24",
+      "fieldName": "Multiple Birth Indicator",
+      "dataType": "ID",
+      "length": 1,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "IG: PID-24 is used only when PID-25 is not valued (birth order implies multiple birth)"
+    },
+    {
+      "position": "PID[1]-25[1].1.1",
+      "field": "PID-25",
+      "fieldName": "Birth Order",
+      "dataType": "NM",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.multipleBirthInteger"
+      ],
+      "igMaps": [
+        "segment-pid-to-patient"
+      ]
+    },
+    {
+      "position": "PID[1]-26[1].1.1",
+      "field": "PID-26",
+      "fieldName": "Citizenship",
+      "dataType": "CWE",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.extension(patient-citizenship).extension(code).coding[1].code"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PID[1]-26[1].2.1",
+      "field": "PID-26",
+      "fieldName": "Citizenship",
+      "dataType": "CWE",
+      "length": 13,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.extension(patient-citizenship).extension(code).coding[1].extension(originalText)"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PID[1]-26[1].3.1",
+      "field": "PID-26",
+      "fieldName": "Citizenship",
+      "dataType": "CWE",
+      "length": 9,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.extension(patient-citizenship).extension(code).coding[1].system"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PID[1]-28[1].1.1",
+      "field": "PID-28",
+      "fieldName": "Nationality",
+      "dataType": "CWE",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.extension(patient-nationality).extension(code).coding[1].code"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PID[1]-28[1].2.1",
+      "field": "PID-28",
+      "fieldName": "Nationality",
+      "dataType": "CWE",
+      "length": 13,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.extension(patient-nationality).extension(code).coding[1].extension(originalText)"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PID[1]-28[1].3.1",
+      "field": "PID-28",
+      "fieldName": "Nationality",
+      "dataType": "CWE",
+      "length": 9,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.extension(patient-nationality).extension(code).coding[1].system"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PID[1]-40[1].2.1",
+      "field": "PID-40",
+      "fieldName": "Patient Telecommunication Information",
+      "dataType": "XTN",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.telecom.use"
+      ],
+      "igMaps": [
+        "table-hl70201-to-contact-point-use"
+      ]
+    },
+    {
+      "position": "PID[1]-40[1].3.1",
+      "field": "PID-40",
+      "fieldName": "Patient Telecommunication Information",
+      "dataType": "XTN",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.telecom.system",
+        "Patient.telecom.use"
+      ],
+      "igMaps": [
+        "table-hl70202-to-contact-point-system"
+      ]
+    },
+    {
+      "position": "PID[1]-40[1].6.1",
+      "field": "PID-40",
+      "fieldName": "Patient Telecommunication Information",
+      "dataType": "XTN",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.telecom.value.extension(contactpoint-area)"
+      ],
+      "igMaps": [
+        "datatype-xtn-to-contactpoint"
+      ]
+    },
+    {
+      "position": "PID[1]-40[1].7.1",
+      "field": "PID-40",
+      "fieldName": "Patient Telecommunication Information",
+      "dataType": "XTN",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.telecom.value.extension(contactpoint-local)"
+      ],
+      "igMaps": [
+        "datatype-xtn-to-contactpoint"
+      ]
+    },
+    {
+      "position": "PV1[1]-1[1].1.1",
+      "field": "PV1-1",
+      "length": 1,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "set ID: segment sequence number, no FHIR meaning"
+    },
+    {
+      "position": "PV1[1]-2[1].1.1",
+      "field": "PV1-2",
+      "fieldName": "Patient Class",
+      "dataType": "CWE",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.class"
+      ],
+      "igMaps": [
+        "table-hl70004-to-v3-actcode"
+      ]
+    },
+    {
+      "position": "PV1[1]-3[1].1.1",
+      "field": "PV1-3",
+      "fieldName": "Assigned Patient Location",
+      "dataType": "PL",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[1].location(point of care).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-3[1].2.1",
+      "field": "PV1-3",
+      "fieldName": "Assigned Patient Location",
+      "dataType": "PL",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[1].location(room).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-3[1].3.1",
+      "field": "PV1-3",
+      "fieldName": "Assigned Patient Location",
+      "dataType": "PL",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[1].location(bed).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-3[1].4.1",
+      "field": "PV1-3",
+      "fieldName": "Assigned Patient Location",
+      "dataType": "PL",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[1].location(facility).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-5[1].1.1",
+      "field": "PV1-5",
+      "fieldName": "Preadmit Number",
+      "dataType": "CX",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.preAdmissionIdentifier.value"
+      ],
+      "igMaps": [
+        "datatype-cx-to-identifier"
+      ]
+    },
+    {
+      "position": "PV1[1]-5[1].4.1",
+      "field": "PV1-5",
+      "fieldName": "Preadmit Number",
+      "dataType": "CX",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.preAdmissionIdentifier.system"
+      ],
+      "igMaps": [
+        "datatype-hd-to-uri"
+      ]
+    },
+    {
+      "position": "PV1[1]-5[1].5.1",
+      "field": "PV1-5",
+      "fieldName": "Preadmit Number",
+      "dataType": "CX",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.preAdmissionIdentifier.type.coding.code"
+      ],
+      "igMaps": [
+        "table-hl70203-to-v2-0203"
+      ]
+    },
+    {
+      "position": "PV1[1]-6[1].1.1",
+      "field": "PV1-6",
+      "fieldName": "Prior Patient Location",
+      "dataType": "PL",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[2].location(point of care).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-6[1].2.1",
+      "field": "PV1-6",
+      "fieldName": "Prior Patient Location",
+      "dataType": "PL",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[2].location(room).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-6[1].3.1",
+      "field": "PV1-6",
+      "fieldName": "Prior Patient Location",
+      "dataType": "PL",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[2].location(bed).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-6[1].4.1",
+      "field": "PV1-6",
+      "fieldName": "Prior Patient Location",
+      "dataType": "PL",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[2].location(facility).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-7[1].1.1",
+      "field": "PV1-7",
+      "fieldName": "Attending Doctor",
+      "dataType": "XCN",
+      "length": 6,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(ATND).individual.identifier[1].value"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "PV1[1]-7[1].2.1",
+      "field": "PV1-7",
+      "fieldName": "Attending Doctor",
+      "dataType": "XCN",
+      "length": 10,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(ATND).individual.name.family"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "PV1[1]-7[1].3.1",
+      "field": "PV1-7",
+      "fieldName": "Attending Doctor",
+      "dataType": "XCN",
+      "length": 4,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(ATND).individual.name.given[1]"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "PV1[1]-7[1].6.1",
+      "field": "PV1-7",
+      "fieldName": "Attending Doctor",
+      "dataType": "XCN",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(ATND).individual.name.prefix"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "PV1[1]-7[1].9.1",
+      "field": "PV1-7",
+      "fieldName": "Attending Doctor",
+      "dataType": "XCN",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(ATND).individual.identifier[1].system"
+      ],
+      "igMaps": [
+        "datatype-hd-to-uri"
+      ]
+    },
+    {
+      "position": "PV1[1]-9[1].1.1",
+      "field": "PV1-9",
+      "fieldName": "Consulting Doctor",
+      "dataType": "XCN",
+      "length": 6,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(CON).individual.identifier[1].value"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "PV1[1]-9[1].2.1",
+      "field": "PV1-9",
+      "fieldName": "Consulting Doctor",
+      "dataType": "XCN",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(CON).individual.name.family"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "PV1[1]-9[1].3.1",
+      "field": "PV1-9",
+      "fieldName": "Consulting Doctor",
+      "dataType": "XCN",
+      "length": 4,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(CON).individual.name.given[1]"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "PV1[1]-9[1].6.1",
+      "field": "PV1-9",
+      "fieldName": "Consulting Doctor",
+      "dataType": "XCN",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(CON).individual.name.prefix"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "PV1[1]-9[1].9.1",
+      "field": "PV1-9",
+      "fieldName": "Consulting Doctor",
+      "dataType": "XCN",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(CON).individual.identifier[1].system"
+      ],
+      "igMaps": [
+        "datatype-hd-to-uri"
+      ]
+    },
+    {
+      "position": "PV1[1]-11[1].1.1",
+      "field": "PV1-11",
+      "fieldName": "Temporary Location",
+      "dataType": "PL",
+      "length": 4,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[3].location(point of care).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-11[1].2.1",
+      "field": "PV1-11",
+      "fieldName": "Temporary Location",
+      "dataType": "PL",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[3].location(room).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-11[1].4.1",
+      "field": "PV1-11",
+      "fieldName": "Temporary Location",
+      "dataType": "PL",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[3].location(facility).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-13[1].1.1",
+      "field": "PV1-13",
+      "fieldName": "Re-admission Indicator",
+      "dataType": "CWE",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.reAdmission.coding[1].code"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PV1[1]-13[1].2.1",
+      "field": "PV1-13",
+      "fieldName": "Re-admission Indicator",
+      "dataType": "CWE",
+      "length": 11,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.reAdmission.coding[1].extension(originalText)"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PV1[1]-13[1].3.1",
+      "field": "PV1-13",
+      "fieldName": "Re-admission Indicator",
+      "dataType": "CWE",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.reAdmission.coding[1].system"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PV1[1]-15[1].1.1",
+      "field": "PV1-15",
+      "fieldName": "Ambulatory Status",
+      "dataType": "CWE",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.specialArrangement.coding[1].code"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PV1[1]-15[1].2.1",
+      "field": "PV1-15",
+      "fieldName": "Ambulatory Status",
+      "dataType": "CWE",
+      "length": 10,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.specialArrangement.coding[1].extension(originalText)"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PV1[1]-15[1].3.1",
+      "field": "PV1-15",
+      "fieldName": "Ambulatory Status",
+      "dataType": "CWE",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.specialArrangement.coding[1].system"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PV1[1]-16[1].1.1",
+      "field": "PV1-16",
+      "fieldName": "VIP Indicator",
+      "dataType": "CWE",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.specialCourtesy.coding[1].code"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PV1[1]-16[1].2.1",
+      "field": "PV1-16",
+      "fieldName": "VIP Indicator",
+      "dataType": "CWE",
+      "length": 14,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.specialCourtesy.coding[1].display"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PV1[1]-16[1].3.1",
+      "field": "PV1-16",
+      "fieldName": "VIP Indicator",
+      "dataType": "CWE",
+      "length": 5,
+      "status": "unmapped",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "no mapping implemented for this position; IG maps this field in: segment-pv1-to-encounter, segment-pv1-to-patient"
+    },
+    {
+      "position": "PV1[1]-19[1].1.1",
+      "field": "PV1-19",
+      "fieldName": "Visit Number",
+      "dataType": "CX",
+      "length": 6,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.identifier.value"
+      ],
+      "igMaps": [
+        "datatype-cx-to-identifier"
+      ]
+    },
+    {
+      "position": "PV1[1]-19[1].4.1",
+      "field": "PV1-19",
+      "fieldName": "Visit Number",
+      "dataType": "CX",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.identifier.system"
+      ],
+      "igMaps": [
+        "datatype-hd-to-uri"
+      ]
+    },
+    {
+      "position": "PV1[1]-19[1].5.1",
+      "field": "PV1-19",
+      "fieldName": "Visit Number",
+      "dataType": "CX",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.identifier.type.coding.code"
+      ],
+      "igMaps": [
+        "table-hl70203-to-v2-0203"
+      ]
+    },
+    {
+      "position": "PV1[1]-36[1].1.1",
+      "field": "PV1-36",
+      "fieldName": "Discharge Disposition",
+      "dataType": "CWE",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.dischargeDisposition.coding[1].code"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PV1[1]-36[1].2.1",
+      "field": "PV1-36",
+      "fieldName": "Discharge Disposition",
+      "dataType": "CWE",
+      "length": 15,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.dischargeDisposition.coding[1].display"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PV1[1]-36[1].3.1",
+      "field": "PV1-36",
+      "fieldName": "Discharge Disposition",
+      "dataType": "CWE",
+      "length": 6,
+      "status": "unmapped",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "no mapping implemented for this position; IG maps this field in: segment-pv1-to-encounter"
+    },
+    {
+      "position": "PV1[1]-38[1].1.1",
+      "field": "PV1-38",
+      "fieldName": "Diet Type",
+      "dataType": "CWE",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.dietPreference.coding[1].code"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PV1[1]-38[1].2.1",
+      "field": "PV1-38",
+      "fieldName": "Diet Type",
+      "dataType": "CWE",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.hospitalization.dietPreference.coding[1].display"
+      ],
+      "igMaps": [
+        "datatype-cwe-to-codeableconcept"
+      ]
+    },
+    {
+      "position": "PV1[1]-38[1].3.1",
+      "field": "PV1-38",
+      "fieldName": "Diet Type",
+      "dataType": "CWE",
+      "length": 6,
+      "status": "unmapped",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "no mapping implemented for this position; IG maps this field in: segment-pv1-to-encounter"
+    },
+    {
+      "position": "PV1[1]-40[1].1.1",
+      "field": "PV1-40",
+      "fieldName": "Bed Status",
+      "dataType": "IS",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[1].location(Location.operationalStatus)"
+      ],
+      "igMaps": [
+        "table-hl70116-to-v2-0116"
+      ]
+    },
+    {
+      "position": "PV1[1]-40[1].2.1",
+      "field": "PV1-40",
+      "fieldName": "Bed Status",
+      "dataType": "IS",
+      "length": 8,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[1].location(Location.operationalStatus).display"
+      ],
+      "igMaps": [
+        "segment-pv1-to-encounter"
+      ]
+    },
+    {
+      "position": "PV1[1]-40[1].3.1",
+      "field": "PV1-40",
+      "fieldName": "Bed Status",
+      "dataType": "IS",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[1].location(Location.operationalStatus).system"
+      ],
+      "igMaps": [
+        "segment-pv1-to-encounter"
+      ]
+    },
+    {
+      "position": "PV1[1]-42[1].1.1",
+      "field": "PV1-42",
+      "fieldName": "Pending Location",
+      "dataType": "PL",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[4].location(point of care).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-42[1].2.1",
+      "field": "PV1-42",
+      "fieldName": "Pending Location",
+      "dataType": "PL",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[4].location(room).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-42[1].3.1",
+      "field": "PV1-42",
+      "fieldName": "Pending Location",
+      "dataType": "PL",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[4].location(bed).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-42[1].4.1",
+      "field": "PV1-42",
+      "fieldName": "Pending Location",
+      "dataType": "PL",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.location[4].location(facility).identifier.value"
+      ],
+      "igMaps": [
+        "datatype-pl-to-location"
+      ]
+    },
+    {
+      "position": "PV1[1]-44[1].1.1",
+      "field": "PV1-44",
+      "fieldName": "Admit Date/Time",
+      "dataType": "DTM",
+      "length": 19,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.period.start"
+      ],
+      "igMaps": [
+        "segment-pv1-to-encounter"
+      ]
+    },
+    {
+      "position": "PV1[1]-45[1].1.1",
+      "field": "PV1-45",
+      "fieldName": "Discharge Date/Time",
+      "dataType": "DTM",
+      "length": 19,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.period.end"
+      ],
+      "igMaps": [
+        "segment-pv1-to-encounter"
+      ]
+    },
+    {
+      "position": "PV1[1]-50[1].1.1",
+      "field": "PV1-50",
+      "fieldName": "Alternate Visit ID",
+      "dataType": "CX",
+      "length": 9,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.identifier.value"
+      ],
+      "igMaps": [
+        "datatype-cx-to-identifier"
+      ]
+    },
+    {
+      "position": "PV1[1]-50[1].4.1",
+      "field": "PV1-50",
+      "fieldName": "Alternate Visit ID",
+      "dataType": "CX",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.identifier.system"
+      ],
+      "igMaps": [
+        "datatype-hd-to-uri"
+      ]
+    },
+    {
+      "position": "PV1[1]-50[1].5.1",
+      "field": "PV1-50",
+      "fieldName": "Alternate Visit ID",
+      "dataType": "CX",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.identifier.type.coding.code"
+      ],
+      "igMaps": [
+        "table-hl70203-to-v2-0203"
+      ]
+    },
+    {
+      "position": "PV1[1]-52[1].1.1",
+      "field": "PV1-52",
+      "fieldName": "Other Healthcare Provider",
+      "dataType": "XCN",
+      "length": 6,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(PART).individual.identifier[1].value"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "PV1[1]-52[1].2.1",
+      "field": "PV1-52",
+      "fieldName": "Other Healthcare Provider",
+      "dataType": "XCN",
+      "length": 4,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(PART).individual.name.family"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "PV1[1]-52[1].3.1",
+      "field": "PV1-52",
+      "fieldName": "Other Healthcare Provider",
+      "dataType": "XCN",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(PART).individual.name.given[1]"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "PV1[1]-52[1].6.1",
+      "field": "PV1-52",
+      "fieldName": "Other Healthcare Provider",
+      "dataType": "XCN",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(PART).individual.name.prefix"
+      ],
+      "igMaps": [
+        "datatype-xcn-to-practitioner"
+      ]
+    },
+    {
+      "position": "PV1[1]-52[1].9.1",
+      "field": "PV1-52",
+      "fieldName": "Other Healthcare Provider",
+      "dataType": "XCN",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.participant(PART).individual.identifier[1].system"
+      ],
+      "igMaps": [
+        "datatype-hd-to-uri"
+      ]
+    }
+  ]
+}

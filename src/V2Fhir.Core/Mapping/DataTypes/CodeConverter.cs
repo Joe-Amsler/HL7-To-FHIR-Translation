@@ -12,6 +12,8 @@ namespace V2Fhir.Core.Mapping.DataTypes;
 [IgMap(IgMaps.CweCode)]
 public static class CodeConverter
 {
+    public const string OriginalTextUrl = "http://hl7.org/fhir/StructureDefinition/originalText";
+
     /// <summary>
     /// CWE → CodeableConcept per IG CWE[CodeableConcept].
     /// When <paramref name="vocabMap"/> is given and translates CWE.1, the translated coding comes first and the
@@ -97,7 +99,7 @@ public static class CodeConverter
     private static Coding? ReadCoding(MappingContext ctx, V2Repetition cwe, int codeC, int displayC, int systemC, int versionC, string path, int? defaultTable, string ig)
     {
         var code = V2Read.Take(ctx, cwe, codeC, $"{path}.code", ig);
-        var display = V2Read.Take(ctx, cwe, displayC, $"{path}.display", ig);
+        var display = V2Read.Peek(cwe, displayC);
         if (code is null && display is null)
         {
             return null;
@@ -137,7 +139,21 @@ public static class CodeConverter
             system = null;
         }
 
-        var coding = new Coding(system, code, display);
+        // MD-028: Coding.display must equal the code system's display, which v2 sender text rarely does (the validator
+        // rejects it). With a known system, the sender text goes in the R4 core originalText extension on the Coding.
+        var coding = new Coding(system, code);
+        if (display is not null)
+        {
+            if (system is null)
+            {
+                coding.Display = V2Read.Take(ctx, cwe, displayC, $"{path}.display", ig);
+            }
+            else
+            {
+                V2Read.Take(ctx, cwe, displayC, $"{path}.extension(originalText)", ig);
+                coding.Extension.Add(new Extension(OriginalTextUrl, new FhirString(display)));
+            }
+        }
         if (V2Read.Take(ctx, cwe, versionC, $"{path}.version", ig) is { } version)
         {
             coding.Version = version;
