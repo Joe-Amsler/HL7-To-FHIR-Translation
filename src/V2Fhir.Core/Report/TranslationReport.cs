@@ -78,6 +78,7 @@ public sealed record TranslationReport
     public static JsonSerializerOptions JsonOptions { get; } = new()
     {
         WriteIndented = true,
+        NewLine = "\n", // not Environment.NewLine: output must be byte-identical on every OS (determinism)
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
         Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase), new PositionConverter() },

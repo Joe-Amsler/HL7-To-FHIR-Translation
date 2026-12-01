@@ -21,6 +21,16 @@ public class BehaviourTests
         Assert.Equal(a, b);
     }
 
+    /// <summary>Output must not depend on the OS: no CRLF from Environment.NewLine (caught on Windows once).</summary>
+    [Fact]
+    public void Output_uses_lf_line_endings_on_every_os()
+    {
+        foreach (var (name, content) in GoldenHarness.Produce("adt_a01/full.hl7"))
+        {
+            Assert.False(content.Contains('\r', StringComparison.Ordinal), $"{name} contains a carriage return");
+        }
+    }
+
     [Fact]
     public void Only_the_injected_bundle_id_changes_between_runs_with_different_id_generators()
     {

@@ -48,7 +48,7 @@ public static class Allowlist
             fixtures = entries,
         };
         var path = Path.Combine(testDataDir, SyntheticCorpus.AllowlistFile);
-        File.WriteAllText(path, JsonSerializer.Serialize(doc, new JsonSerializerOptions { WriteIndented = true }) + "\n");
+        File.WriteAllText(path, JsonSerializer.Serialize(doc, new JsonSerializerOptions { WriteIndented = true, NewLine = "\n" }) + "\n");
         return $"{entries.Count} fixtures written to {path}";
     }
 }
