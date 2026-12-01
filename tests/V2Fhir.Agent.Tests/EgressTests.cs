@@ -187,6 +187,7 @@ public sealed class EgressTests : IDisposable
         var result = await new AgentRunner(gate, tools, _proposals).Run(AgentTask.Triage, null, context, TestContext.Current.CancellationToken);
 
         Assert.Equal("end_turn", result.StopReason);
+        Assert.Equal(["claude-opus-5-5"], result.Models); // the serving model is reported from the response
         var body = Assert.Single(fake.Bodies);
         Assert.DoesNotContain("\"tools\"", body, StringComparison.Ordinal);
         Assert.Contains("cache_control", body, StringComparison.Ordinal);

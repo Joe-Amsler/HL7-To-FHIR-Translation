@@ -10,7 +10,7 @@ public enum AgentTask
     Propose,
 }
 
-public sealed record AgentResult(string StopReason, int Turns, IReadOnlyList<string> Files, string FinalText, long InputTokens, long OutputTokens);
+public sealed record AgentResult(string StopReason, int Turns, IReadOnlyList<string> Files, string FinalText, long InputTokens, long OutputTokens, IReadOnlyList<string> Models);
 
 /// <summary>
 /// Manual tool loop on the Messages API: send → run requested local tools → send results → … until the model stops.
@@ -33,6 +33,7 @@ public sealed class AgentRunner(OutboundGate gate, AgentTools tools, string prop
 
         var finalText = string.Empty;
         long inTokens = 0, outTokens = 0;
+        var models = new List<string>();
         var stop = "max_turns";
         var turn = 0;
         while (++turn <= turns)
@@ -46,9 +47,11 @@ public sealed class AgentRunner(OutboundGate gate, AgentTools tools, string prop
             var text = string.Join("\n", reply.Content.Select(b => b.TryPickText(out var t) ? t.Text : null).Where(t => t is not null));
             if (text.Length > 0) finalText = text;
             stop = StopReasonOf(reply);
+            var servedBy = reply.Model.ToString().Trim('"'); // the model that actually answered (may differ after a refusal fallback)
+            if (!models.Contains(servedBy)) models.Add(servedBy);
 
             var calls = reply.Content.Select(b => b.TryPickToolUse(out var tu) ? tu : null).OfType<BetaToolUseBlock>().ToList();
-            progress?.Invoke($"turn {turn}: {stop} in {(DateTime.UtcNow - started).TotalSeconds:F0}s, tokens in {reply.Usage.InputTokens:N0} / out {reply.Usage.OutputTokens:N0} (total in {inTokens:N0} / out {outTokens:N0})"
+            progress?.Invoke($"turn {turn}: {servedBy}, {stop} in {(DateTime.UtcNow - started).TotalSeconds:F0}s, tokens in {reply.Usage.InputTokens:N0} / out {reply.Usage.OutputTokens:N0} (total in {inTokens:N0} / out {outTokens:N0})"
                 + (calls.Count > 0 ? "; tools: " + string.Join(", ", calls.Select(Describe)) : string.Empty));
 
             if (stop is "tool_use" && calls.Count > 0)
@@ -85,7 +88,7 @@ public sealed class AgentRunner(OutboundGate gate, AgentTools tools, string prop
             tools.WrittenFiles.Add(path);
         }
 
-        return new AgentResult(stop, turn, tools.WrittenFiles, finalText, inTokens, outTokens);
+        return new AgentResult(stop, turn, tools.WrittenFiles, finalText, inTokens, outTokens, models);
     }
 
     private static string Describe(BetaToolUseBlock call)

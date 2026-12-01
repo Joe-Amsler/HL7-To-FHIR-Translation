@@ -56,6 +56,7 @@ static Command Command(string name, AgentTask task, string description, bool wit
             var result = await runner.Run(task, focusValue,
                 [structural, ContextBuilder.IgRowsFor(repo, fields), ContextBuilder.DecisionIndex(repo)], ct);
 
+            Console.WriteLine($"model requested: {settings.Model}; answered by: {string.Join(", ", result.Models)}");
             Console.WriteLine($"stop: {result.StopReason} after {result.Turns} turn(s); tokens in {result.InputTokens:N0} / out {result.OutputTokens:N0}");
             foreach (var f in result.Files) Console.WriteLine($"wrote {Path.GetRelativePath(repo, f)}");
             Console.WriteLine("Review the files; nothing has been applied or committed.");
