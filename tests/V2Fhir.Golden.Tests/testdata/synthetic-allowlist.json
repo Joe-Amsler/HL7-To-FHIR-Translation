@@ -1,0 +1,28 @@
+{
+  "comment": "Synthetic HL7 v2 fixtures the review agent may send to the Claude API, by SHA-256. Every fixture here was written for this project and contains no real patient data. Regenerate with \u0060v2fhir-agent allowlist\u0060 only after reviewing new fixtures.",
+  "fixtures": {
+    "adt_a01/bad_date.hl7": "ae3f818d75f2824bfb2b1ddd1147c3c2bd69aca45a91fecb579320af76052349",
+    "adt_a01/batch_with_bad.hl7": "979f4fb376ee24272d858a36b6a95e154eddea9c8bbc4456adacc7765ea0995d",
+    "adt_a01/comprehensive.hl7": "a37b7238dada8a53058039f40818a395f095ac96dcbfe1ba38e2d36a8c8ba52e",
+    "adt_a01/custom_delimiters.hl7": "8528d82d2a8a7b2d0d548ea1fa9f8501161d0bea9446bedb537f4cea04e4444a",
+    "adt_a01/dst_edges.hl7": "f29934e9d23ef18d1e2d9c9670b186d160f832782367c4b8d4221e97034a7bb4",
+    "adt_a01/escapes.hl7": "bb039d79759d500345dd67a3addd64d680893fd8ada4650f0b1a635bd0f4134f",
+    "adt_a01/explicit_null.hl7": "0e29a7762d94cd50f2f9a1a8472bcf17cf062c18bf23d2bffeaec434694bfe7d",
+    "adt_a01/full.hl7": "81a23e05d7da089406d1436c10acfa7303d5aa7ac6b4cafbc47d2f797ff09134",
+    "adt_a01/inverted_period.hl7": "101778454c86eebba26ea6b0d09aa2c755ee20e7129d06995373cd60401c5b49",
+    "adt_a01/lf_endings.hl7": "fb3e0cf87fc57bdcec70eb3c3d0622532887abb6043c5ee5a1e1412200c63e56",
+    "adt_a01/minimal.hl7": "ada57e6d3bdd2f4f40a1f8daef56288e4b6fa34f60082627ea2b67451a7a1663",
+    "adt_a01/missing_pid.hl7": "3e5331ac5f541f19541de96dff249802e5833a9b3477c935643fd08367f279a5",
+    "adt_a01/missing_required.hl7": "77997504066748e4eb110b3f6c74275716252b6cd661d4a436a09e8a7c312432",
+    "adt_a01/mllp_framed.hl7": "d8ec2208af9e3be49dae6c43882cf90d3abd5db76bb001f4ea0a653171b3e519",
+    "adt_a01/no_msh.hl7": "a555f7a75a39ba6b32ef43c81584fba02e77beb53c55db399de2753f22e6f0e6",
+    "adt_a01/no_site_timezone.hl7": "4699307d603102cf67c2c2df24d8765a058ff05495a2e74fd1c83082d56c1242",
+    "adt_a01/partial_timestamps.hl7": "9e2ed70fab82a91ae5c6b5669de4f83218147d32bb67b894fd3887038f18adeb",
+    "adt_a01/repeat_message.hl7": "294924ecedfb706d06080b99b96792eb51fd99d8ba886565998e31839b0a0a55",
+    "adt_a01/repetitions.hl7": "11db3008e90cd5111d61a24a85fe89bc502998258d9b2aa6cf80c499f4f374b9",
+    "adt_a01/truncated.hl7": "3847a403c71db4478b8274f8a8e6d8a0cc1359a9c61b2120e9451236b2c4cc89",
+    "adt_a01/unhandled_segments.hl7": "ef640f76c0a5fdb723866cc7fa54b309c860e04c4ec8cf4823d56189d2af5901",
+    "adt_a01/unknown_codes.hl7": "305131e83460ca2a64a9825878b5385790e74398d4bf731d20c44d977416c0b4",
+    "adt_a01/zsegments.hl7": "58aecdb910e96ec100a7b8d036223ae3a37f537055707a593428f09a9ce0b555"
+  }
+}

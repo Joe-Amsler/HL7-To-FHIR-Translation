@@ -239,7 +239,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:4650e925-6149-52f6-bb72-2bfd953a8c93",
+      "fullUrl": "urn:uuid:866991bc-3311-52d6-9535-918c314975eb",
       "resource": {
         "resourceType": "Location",
         "identifier": [
@@ -258,7 +258,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:cca3ae88-33f3-5ec2-8f0a-9746423f7720",
+      "fullUrl": "urn:uuid:1c8454c6-1eab-588a-8785-de2c2446503b",
       "resource": {
         "resourceType": "Location",
         "identifier": [
@@ -276,7 +276,7 @@
           ]
         },
         "partOf": {
-          "reference": "urn:uuid:4650e925-6149-52f6-bb72-2bfd953a8c93"
+          "reference": "urn:uuid:866991bc-3311-52d6-9535-918c314975eb"
         }
       },
       "request": {
@@ -285,7 +285,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:f42d7fda-3a17-5b67-b555-58049fc0a5d8",
+      "fullUrl": "urn:uuid:17b74560-1812-57ff-9137-75cffb7f3362",
       "resource": {
         "resourceType": "Location",
         "identifier": [
@@ -303,7 +303,7 @@
           ]
         },
         "partOf": {
-          "reference": "urn:uuid:cca3ae88-33f3-5ec2-8f0a-9746423f7720"
+          "reference": "urn:uuid:1c8454c6-1eab-588a-8785-de2c2446503b"
         }
       },
       "request": {
@@ -386,7 +386,7 @@
         "location": [
           {
             "location": {
-              "reference": "urn:uuid:f42d7fda-3a17-5b67-b555-58049fc0a5d8"
+              "reference": "urn:uuid:17b74560-1812-57ff-9137-75cffb7f3362"
             },
             "status": "active"
           }
@@ -439,13 +439,13 @@
             "reference": "urn:uuid:33b9d89d-f7af-571c-b1b7-c3f73516defe"
           },
           {
-            "reference": "urn:uuid:4650e925-6149-52f6-bb72-2bfd953a8c93"
+            "reference": "urn:uuid:866991bc-3311-52d6-9535-918c314975eb"
           },
           {
-            "reference": "urn:uuid:cca3ae88-33f3-5ec2-8f0a-9746423f7720"
+            "reference": "urn:uuid:1c8454c6-1eab-588a-8785-de2c2446503b"
           },
           {
-            "reference": "urn:uuid:f42d7fda-3a17-5b67-b555-58049fc0a5d8"
+            "reference": "urn:uuid:17b74560-1812-57ff-9137-75cffb7f3362"
           },
           {
             "reference": "urn:uuid:d5e4026b-23ee-5e5a-b35b-eb7ed0406f09"

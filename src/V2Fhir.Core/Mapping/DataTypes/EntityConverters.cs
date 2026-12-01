@@ -104,7 +104,7 @@ public static class EntityConverters
         [
             (4, "si", "facility"),
             (7, "bu", "building"),
-            (1, null, "point of care"), // IG assigns "/extension??-poc/", which is not a code (MD-015)
+            (1, null, "point-of-care"), // IG assigns "/extension??-poc/", which is not a code (MD-015)
             (8, "lvl", "floor"),
             (2, "ro", "room"),
             (3, "bd", "bed"),

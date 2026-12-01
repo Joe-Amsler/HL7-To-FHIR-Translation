@@ -465,7 +465,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:e76f6935-99e9-5f5e-b530-b5391c37ae19",
+      "fullUrl": "urn:uuid:88e2e131-29d3-5ead-8f46-e683795fa0ea",
       "resource": {
         "resourceType": "Location",
         "identifier": [
@@ -484,7 +484,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:a60d7e08-f25a-52f8-8225-b02ca4b81b57",
+      "fullUrl": "urn:uuid:21526c7a-0d2a-5489-afc8-d890a0265f2a",
       "resource": {
         "resourceType": "Location",
         "identifier": [
@@ -502,7 +502,7 @@
           ]
         },
         "partOf": {
-          "reference": "urn:uuid:e76f6935-99e9-5f5e-b530-b5391c37ae19"
+          "reference": "urn:uuid:88e2e131-29d3-5ead-8f46-e683795fa0ea"
         }
       },
       "request": {
@@ -511,7 +511,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:95d1a0e3-7c6b-5c03-bc9f-c9a0b437ddf5",
+      "fullUrl": "urn:uuid:e638ffcd-ac76-5059-8915-a793219f1f24",
       "resource": {
         "resourceType": "Location",
         "identifier": [
@@ -529,7 +529,7 @@
           ]
         },
         "partOf": {
-          "reference": "urn:uuid:a60d7e08-f25a-52f8-8225-b02ca4b81b57"
+          "reference": "urn:uuid:21526c7a-0d2a-5489-afc8-d890a0265f2a"
         }
       },
       "request": {
@@ -538,7 +538,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:6e10d664-bb9c-594a-a45d-0785846ee3d4",
+      "fullUrl": "urn:uuid:692518f1-95e4-563e-a4ce-5dfc4c0dba4b",
       "resource": {
         "resourceType": "Location",
         "identifier": [
@@ -556,7 +556,7 @@
           ]
         },
         "partOf": {
-          "reference": "urn:uuid:95d1a0e3-7c6b-5c03-bc9f-c9a0b437ddf5"
+          "reference": "urn:uuid:e638ffcd-ac76-5059-8915-a793219f1f24"
         }
       },
       "request": {
@@ -734,7 +734,7 @@
         "location": [
           {
             "location": {
-              "reference": "urn:uuid:6e10d664-bb9c-594a-a45d-0785846ee3d4"
+              "reference": "urn:uuid:692518f1-95e4-563e-a4ce-5dfc4c0dba4b"
             },
             "status": "active"
           }
@@ -799,16 +799,16 @@
             "reference": "urn:uuid:00018422-9b94-538d-bb32-9df6a2f95f02"
           },
           {
-            "reference": "urn:uuid:e76f6935-99e9-5f5e-b530-b5391c37ae19"
+            "reference": "urn:uuid:88e2e131-29d3-5ead-8f46-e683795fa0ea"
           },
           {
-            "reference": "urn:uuid:a60d7e08-f25a-52f8-8225-b02ca4b81b57"
+            "reference": "urn:uuid:21526c7a-0d2a-5489-afc8-d890a0265f2a"
           },
           {
-            "reference": "urn:uuid:95d1a0e3-7c6b-5c03-bc9f-c9a0b437ddf5"
+            "reference": "urn:uuid:e638ffcd-ac76-5059-8915-a793219f1f24"
           },
           {
-            "reference": "urn:uuid:6e10d664-bb9c-594a-a45d-0785846ee3d4"
+            "reference": "urn:uuid:692518f1-95e4-563e-a4ce-5dfc4c0dba4b"
           },
           {
             "reference": "urn:uuid:b2c5384c-9c1f-5895-8bd9-083d98d875d3"

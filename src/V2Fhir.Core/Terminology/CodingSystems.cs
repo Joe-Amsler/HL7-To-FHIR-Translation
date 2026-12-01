@@ -57,6 +57,9 @@ public sealed partial class CodingSystems
     public static bool? V2CodeExists(string system, string code) =>
         ThoV2.TryGetValue(system, out var t) && t.Complete ? t.Codes.Contains(code) : null;
 
+    /// <summary>True when <paramref name="code"/> is a code in any HL7 Terminology v2 table (public vocabulary).</summary>
+    public static bool IsAnyV2Code(string code) => ThoV2.Values.Any(t => t.Codes.Contains(code));
+
     private static FrozenDictionary<string, (bool, FrozenSet<string>)> LoadThoV2()
     {
         using var s = typeof(CodingSystems).Assembly.GetManifestResourceStream("tho-v2-codes.json")!;

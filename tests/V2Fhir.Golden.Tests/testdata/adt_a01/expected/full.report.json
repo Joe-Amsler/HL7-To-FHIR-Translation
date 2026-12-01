@@ -1056,7 +1056,7 @@
       "length": 5,
       "status": "mapped",
       "fhirPaths": [
-        "Encounter.location[1].location(point of care).identifier.value"
+        "Encounter.location[1].location(point-of-care).identifier.value"
       ],
       "igMaps": [
         "datatype-pl-to-location"

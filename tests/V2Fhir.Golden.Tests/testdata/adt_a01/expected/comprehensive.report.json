@@ -1081,7 +1081,7 @@
       "length": 5,
       "status": "mapped",
       "fhirPaths": [
-        "Encounter.location[1].location(point of care).identifier.value"
+        "Encounter.location[1].location(point-of-care).identifier.value"
       ],
       "igMaps": [
         "datatype-pl-to-location"
@@ -1179,7 +1179,7 @@
       "length": 2,
       "status": "mapped",
       "fhirPaths": [
-        "Encounter.location[2].location(point of care).identifier.value"
+        "Encounter.location[2].location(point-of-care).identifier.value"
       ],
       "igMaps": [
         "datatype-pl-to-location"
@@ -1375,7 +1375,7 @@
       "length": 4,
       "status": "mapped",
       "fhirPaths": [
-        "Encounter.location[3].location(point of care).identifier.value"
+        "Encounter.location[3].location(point-of-care).identifier.value"
       ],
       "igMaps": [
         "datatype-pl-to-location"
@@ -1702,7 +1702,7 @@
       "length": 5,
       "status": "mapped",
       "fhirPaths": [
-        "Encounter.location[4].location(point of care).identifier.value"
+        "Encounter.location[4].location(point-of-care).identifier.value"
       ],
       "igMaps": [
         "datatype-pl-to-location"
