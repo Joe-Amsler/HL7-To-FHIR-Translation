@@ -10,15 +10,16 @@ public enum AgentTask
     Propose,
 }
 
-public sealed record AgentResult(string StopReason, int Turns, IReadOnlyList<string> Files, string FinalText);
+public sealed record AgentResult(string StopReason, int Turns, IReadOnlyList<string> Files, string FinalText, long InputTokens, long OutputTokens);
 
 /// <summary>
 /// Manual tool loop on the Messages API: send → run requested local tools → send results → … until the model stops.
 /// All traffic goes through <see cref="OutboundGate"/>.
 /// </summary>
-public sealed class AgentRunner(OutboundGate gate, AgentTools tools, string proposalDir)
+public sealed class AgentRunner(OutboundGate gate, AgentTools tools, string proposalDir, int maxTurns = 12, Action<string>? progress = null)
 {
-    private const int MaxTurns = 30;
+    // Tool arguments worth showing: repository paths, IG map ids, fixture names. Never tool results or proposal text.
+    private static readonly string[] ShownArgs = ["path", "id", "name", "title"];
 
     public async Task<AgentResult> Run(AgentTask task, string? focus, IReadOnlyList<Payload> extraContext, CancellationToken ct = default)
     {
@@ -26,33 +27,60 @@ public sealed class AgentRunner(OutboundGate gate, AgentTools tools, string prop
         gate.Start(RepoText.FromCode("system", SystemPrompt), user);
 
         var finalText = string.Empty;
-        for (var turn = 1; turn <= MaxTurns; turn++)
+        long inTokens = 0, outTokens = 0;
+        var stop = "max_turns";
+        var turn = 0;
+        while (++turn <= maxTurns)
         {
+            var started = DateTime.UtcNow;
+            progress?.Invoke($"turn {turn}/{maxTurns}: waiting for Claude...");
             var reply = await gate.Send(tools.Definitions, ct).ConfigureAwait(false);
             gate.AddAssistant(reply);
-            finalText = string.Join("\n", reply.Content.Select(b => b.TryPickText(out var t) ? t.Text : null).Where(t => t is not null));
-            var stop = StopReasonOf(reply);
+            inTokens += reply.Usage.InputTokens;
+            outTokens += reply.Usage.OutputTokens;
+            var text = string.Join("\n", reply.Content.Select(b => b.TryPickText(out var t) ? t.Text : null).Where(t => t is not null));
+            if (text.Length > 0) finalText = text;
+            stop = StopReasonOf(reply);
 
             var calls = reply.Content.Select(b => b.TryPickToolUse(out var tu) ? tu : null).OfType<BetaToolUseBlock>().ToList();
+            progress?.Invoke($"turn {turn}: {stop} in {(DateTime.UtcNow - started).TotalSeconds:F0}s, tokens in {reply.Usage.InputTokens:N0} / out {reply.Usage.OutputTokens:N0} (total in {inTokens:N0} / out {outTokens:N0})"
+                + (calls.Count > 0 ? "; tools: " + string.Join(", ", calls.Select(Describe)) : string.Empty));
+
             if (stop is "tool_use" && calls.Count > 0)
             {
-                gate.AddToolResults(calls.Select(tools.Run).ToList());
+                var results = calls.Select(tools.Run).ToList();
+                foreach (var r in results.Where(r => r.IsError)) progress?.Invoke($"  tool error returned to the model: {r.Payload.Render().Split('\n')[^1]}");
+                gate.AddToolResults(results);
+                if (tools.Submitted) progress?.Invoke("  proposal submitted");
                 continue;
             }
 
-            // end_turn, max_tokens, refusal, pause_turn...: stop here and keep whatever was produced.
-            if (!tools.Submitted && finalText.Length > 0)
-            {
-                Directory.CreateDirectory(proposalDir);
-                var path = Path.Combine(proposalDir, $"{DateTime.UtcNow:yyyyMMddTHHmmssZ}-{task.ToString().ToLowerInvariant()}.md");
-                await File.WriteAllTextAsync(path, finalText, ct).ConfigureAwait(false);
-                tools.WrittenFiles.Add(path);
-            }
-
-            return new AgentResult(stop, turn, tools.WrittenFiles, finalText);
+            break; // end_turn, max_tokens, refusal...: stop and keep what was produced
         }
 
-        return new AgentResult("max_turns", MaxTurns, tools.WrittenFiles, finalText);
+        if (turn > maxTurns)
+        {
+            turn = maxTurns;
+            progress?.Invoke($"stopped after {maxTurns} turns without a final answer (raise --max-turns to allow more)");
+        }
+
+        // Always leave something to review: the model's last text, or a note that there was none.
+        if (!tools.Submitted)
+        {
+            Directory.CreateDirectory(proposalDir);
+            var path = Path.Combine(proposalDir, $"{DateTime.UtcNow:yyyyMMddTHHmmssZ}-{task.ToString().ToLowerInvariant()}.md");
+            var body = finalText.Length > 0 ? finalText : $"(The agent stopped with '{stop}' before writing an answer.)";
+            await File.WriteAllTextAsync(path, body, ct).ConfigureAwait(false);
+            tools.WrittenFiles.Add(path);
+        }
+
+        return new AgentResult(stop, turn, tools.WrittenFiles, finalText, inTokens, outTokens);
+    }
+
+    private static string Describe(BetaToolUseBlock call)
+    {
+        var args = ShownArgs.Where(call.Input.ContainsKey).Select(a => call.Input[a].ToString()).ToList();
+        return args.Count > 0 ? $"{call.Name}({string.Join(", ", args)})" : call.Name;
     }
 
     /// <summary>Wire value of stop_reason ("tool_use", "end_turn", ...). The SDK enum wrapper's ToString() is its JSON form.</summary>

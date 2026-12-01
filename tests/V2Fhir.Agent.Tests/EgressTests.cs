@@ -150,6 +150,30 @@ public sealed class EgressTests : IDisposable
     }
 
     [Fact]
+    public async Task Run_stops_at_max_turns_reports_progress_and_still_leaves_a_file()
+    {
+        var bytes = Encoding.UTF8.GetBytes(PrivateMessage);
+        var (report, shapes) = Translate(bytes);
+        var fake = new FakeClaude(ToolUse("read_repo_file", """{"path":"CLAUDE.md"}""")); // never ends on its own
+        var structural = StructuralInfo.FromReport(report, shapes);
+        var lines = new List<string>();
+        using var gate = new OutboundGate(Settings(), SensitiveValues.FromMessage(bytes, Profile()), fake);
+        var tools = new AgentTools(Repo, SyntheticCorpus.Load(TestData), structural, _proposals);
+
+        var result = await new AgentRunner(gate, tools, _proposals, maxTurns: 3, progress: lines.Add)
+            .Run(AgentTask.Triage, null, [structural], TestContext.Current.CancellationToken);
+
+        Assert.Equal("tool_use", result.StopReason);
+        Assert.Equal(3, result.Turns);
+        Assert.Equal(3, fake.Bodies.Count);
+        Assert.Equal(30, result.InputTokens);
+        Assert.Contains(lines, l => l.Contains("read_repo_file(CLAUDE.md)", StringComparison.Ordinal));
+        Assert.Contains(lines, l => l.StartsWith("stopped after 3 turns", StringComparison.Ordinal));
+        Assert.Single(result.Files);
+        Assert.True(File.Exists(result.Files[0]));
+    }
+
+    [Fact]
     public void Value_shapes_hide_values()
     {
         Assert.Equal("A9", ValueShape.Of("MRN12345"));

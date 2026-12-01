@@ -18,7 +18,8 @@ static Command Command(string name, AgentTask task, string description, bool wit
     var focus = new Option<string?>("--focus") { Description = "A field (PID-10), position or segment (ZPI) to focus on" };
     var model = new Option<string>("--model") { Description = "Claude model id", DefaultValueFactory = _ => AgentSettings.DefaultModel };
     var config = new Option<FileInfo>("--config", "-c") { Description = "Site profile used for the translation", DefaultValueFactory = _ => new FileInfo("config/example.site-profile.json") };
-    var cmd = new Command(name, description) { report, message, model, config };
+    var maxTurns = new Option<int>("--max-turns") { Description = "Maximum model calls in one run", DefaultValueFactory = _ => 12 };
+    var cmd = new Command(name, description) { report, message, model, config, maxTurns };
     if (withFocus) cmd.Options.Add(focus);
 
     cmd.SetAction(async (parse, ct) =>
@@ -48,10 +49,10 @@ static Command Command(string name, AgentTask task, string description, bool wit
             var profile = V2Fhir.Core.Config.SiteProfile.Load(parse.GetValue(config)!.FullName);
             using var gate = new OutboundGate(settings, isSynthetic ? new HashSet<string>() : SensitiveValues.FromMessage(messageBytes, profile));
             var tools = new AgentTools(repo, corpus, structural, proposals);
-            var runner = new AgentRunner(gate, tools, proposals);
+            var runner = new AgentRunner(gate, tools, proposals, parse.GetValue(maxTurns), m => Console.Error.WriteLine(m));
             var result = await runner.Run(task, withFocus ? parse.GetValue(focus) : null, [structural], ct);
 
-            Console.WriteLine($"stop: {result.StopReason} after {result.Turns} turn(s)");
+            Console.WriteLine($"stop: {result.StopReason} after {result.Turns} turn(s); tokens in {result.InputTokens:N0} / out {result.OutputTokens:N0}");
             foreach (var f in result.Files) Console.WriteLine($"wrote {Path.GetRelativePath(repo, f)}");
             Console.WriteLine("Review the files; nothing has been applied or committed.");
             return result.StopReason is "end_turn" or "tool_use" ? 0 : 1;
