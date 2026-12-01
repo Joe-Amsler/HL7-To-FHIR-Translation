@@ -12,7 +12,9 @@ UPDATE_GOLDEN=1 dotnet test --project tests/V2Fhir.Golden.Tests   # rewrite expe
 dotnet run --project src/V2Fhir.Cli -- translate <file.hl7> -o out/ --config config/example.site-profile.json
 dotnet run --project src/V2Fhir.Cli -- translate <file.hl7> -o out/ --output transaction
 scripts/validate.sh               # official HL7 validator over all golden outputs (needs Java 17+, network)
-dotnet run --project src/V2Fhir.Agent -- triage out/<name>.report.json   # needs ANTHROPIC_API_KEY
+dotnet run --project src/V2Fhir.Agent -- triage out/<name>.report.json --message <file.hl7>   # needs ANTHROPIC_API_KEY
+dotnet run --project src/V2Fhir.Agent -- allowlist   # after adding a reviewed synthetic fixture
+python3 -I tests/V2Fhir.Golden.Tests/tools/mkfixtures.py tests/V2Fhir.Golden.Tests/testdata/adt_a01   # regenerate fixtures
 ```
 
 ## Layout
@@ -43,6 +45,8 @@ dotnet run --project src/V2Fhir.Agent -- triage out/<name>.report.json   # needs
   - structural metadata, repo text, and synthetic fixtures whose SHA-256 is in `testdata/synthetic-allowlist.json`
   - enforced by tests in `tests/V2Fhir.Agent.Tests`
 - No secrets in the repo. `ANTHROPIC_API_KEY` comes from the environment only.
+- New fixtures must be synthetic; add them to the allowlist (`v2fhir-agent allowlist`) only after review.
+  `Every_golden_fixture_is_on_the_synthetic_allowlist` fails until you do.
 
 ## Conventions
 - .NET 10 LTS, C# latest, nullable on, warnings as errors, central package versions in `Directory.Packages.props`.
@@ -52,4 +56,8 @@ dotnet run --project src/V2Fhir.Agent -- triage out/<name>.report.json   # needs
   Never edit expected files by hand to make a test pass. Regenerate them and review the diff.
 - **Never loosen a test or validation to get a pass.** The validator must report 0 errors; warnings are listed in the README.
 - Small commits; one concern per commit.
+- Validator: `scripts/validate.sh` must report 0 errors. A deviation from an IG row needed to get there is documented as an MD
+  entry, never by loosening validation (no `-tx n/a`, no `-allow-any-extensions`).
+- New IG rows: `IgCoverageTests` fails until each field of an implemented IG map is exercised by a golden or listed
+  under "Deferred IG rows" in `docs/mapping-decisions.md`.
 - **Adding a message type:** add an `IMessageMapper` and register it in `MessageMapperRegistry.Default`. Add goldens. No pipeline changes.
