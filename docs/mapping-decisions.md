@@ -21,7 +21,8 @@ implemented nor listed under *Deferred rows* below.
 - In `message` output the receiver can see that the sender asked for a delete.
 - In `transaction` output the conditional `PUT` replaces the whole resource, so the element really is removed on the server.
 
-**IG.** The IG says nothing about `""`. v2.5.1 §2.5.3 defines `""` as "delete the existing value".
+**IG.** The IG says nothing about `""`. In the v2 base standard (chapter 2, null values in fields), `""` is an explicit null:
+any existing value in the receiving system should be deleted. This is a paraphrase, not a quote.
 
 ### MD-003: Parser is version-agnostic
 **Decision.** We use our own ER7 tokenizer (no nHapi). Fields are addressed by number, so v2.3 to v2.8 messages parse alike.
@@ -49,5 +50,5 @@ Special cases in the site zone:
 
 ### MD-006: Zero-filling seconds
 **Decision.** When the DTM has hour or minute precision, seconds are written as `:00`, and an Information issue `datatype.seconds-zero-filled` records it.
-**Why.** FHIR R4 §2.24.0.1 says of `dateTime` and `instant`: "Seconds must be provided due to schema type constraints but may be zero-filled and may be ignored at receiver discretion."
+**Why.** FHIR R4 (https://hl7.org/fhir/R4/datatypes.html#dateTime) says of `dateTime` and `instant`: "Seconds must be provided due to schema type constraints but may be zero-filled and may be ignored at receiver discretion."
 This replaces the `strictInstantPrecision` option floated in the plan, because the spec already allows zero-filling.
