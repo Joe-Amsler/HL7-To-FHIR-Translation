@@ -1,0 +1,21 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{json,yml,yaml,csproj,props,slnx}]
+indent_size = 2
+
+# HL7 fixtures: segment terminator is CR; never touch line endings or whitespace.
+[*.hl7]
+trim_trailing_whitespace = false
+insert_final_newline = false
+end_of_line = unset
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_sort_system_directives_first = true

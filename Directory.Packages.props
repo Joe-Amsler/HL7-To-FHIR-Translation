@@ -1,0 +1,13 @@
+<Project>
+  <!-- Pinned versions, checked against nuget.org on 2026-12-01. -->
+  <ItemGroup>
+    <PackageVersion Include="Hl7.Fhir.R4" Version="6.9.0" />
+    <PackageVersion Include="System.CommandLine" Version="3.0.0" />
+    <PackageVersion Include="Anthropic" Version="13.15.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="10.0.15" />
+    <!-- Tests -->
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="HL7-V2" Version="3.8.1" />
+  </ItemGroup>
+</Project>

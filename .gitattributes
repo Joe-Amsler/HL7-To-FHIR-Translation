@@ -1,0 +1,3 @@
+*.hl7 -text
+*.json text eol=lf
+*.cs text eol=lf

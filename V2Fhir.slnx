@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/V2Fhir.Agent/V2Fhir.Agent.csproj" />
+    <Project Path="src/V2Fhir.Cli/V2Fhir.Cli.csproj" />
+    <Project Path="src/V2Fhir.Core/V2Fhir.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/V2Fhir.Agent.Tests/V2Fhir.Agent.Tests.csproj" />
+    <Project Path="tests/V2Fhir.Core.Tests/V2Fhir.Core.Tests.csproj" />
+    <Project Path="tests/V2Fhir.Golden.Tests/V2Fhir.Golden.Tests.csproj" />
+  </Folder>
+</Solution>

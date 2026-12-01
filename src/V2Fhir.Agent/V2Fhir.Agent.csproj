@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>v2fhir-agent</AssemblyName>
+    <RootNamespace>V2Fhir.Agent</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\V2Fhir.Core\V2Fhir.Core.csproj" />
+    <PackageReference Include="Anthropic" />
+    <PackageReference Include="System.CommandLine" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="V2Fhir.Agent.Tests" />
+  </ItemGroup>
+</Project>

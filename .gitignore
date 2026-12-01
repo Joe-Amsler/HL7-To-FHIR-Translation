@@ -1,0 +1,11 @@
+bin/
+obj/
+out/
+*.user
+.vs/
+.idea/
+TestResults/
+proposals/
+.validator/
+*.local.json
+.env
