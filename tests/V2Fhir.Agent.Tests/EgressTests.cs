@@ -187,7 +187,8 @@ public sealed class EgressTests : IDisposable
         var result = await new AgentRunner(gate, tools, _proposals).Run(AgentTask.Triage, null, context, TestContext.Current.CancellationToken);
 
         Assert.Equal("end_turn", result.StopReason);
-        Assert.Equal(["claude-opus-5-5"], result.Models); // the serving model is reported from the response
+        Assert.Equal(["claude-sonnet-5-5"], result.Models); // the serving model is reported from the response
+        Assert.Contains("\"model\":\"claude-sonnet-5-5\"", fake.Bodies[0], StringComparison.Ordinal); // the requested model
         var body = Assert.Single(fake.Bodies);
         Assert.DoesNotContain("\"tools\"", body, StringComparison.Ordinal);
         Assert.Contains("cache_control", body, StringComparison.Ordinal);
@@ -255,10 +256,10 @@ public sealed class EgressTests : IDisposable
     private static AgentSettings Settings() => new("test-key-not-real", AgentSettings.DefaultModel, Anthropic.Models.Beta.Messages.Effort.High);
 
     private static string ToolUse(string name, string inputJson) =>
-        $$$"""{"id":"msg_{{{Guid.NewGuid():N}}}","type":"message","role":"assistant","model":"claude-opus-5-5","content":[{"type":"tool_use","id":"toolu_{{{Guid.NewGuid():N}}}","name":"{{{name}}}","input":{{{inputJson}}}}],"stop_reason":"tool_use","stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":5}}""";
+        $$$"""{"id":"msg_{{{Guid.NewGuid():N}}}","type":"message","role":"assistant","model":"claude-sonnet-5-5","content":[{"type":"tool_use","id":"toolu_{{{Guid.NewGuid():N}}}","name":"{{{name}}}","input":{{{inputJson}}}}],"stop_reason":"tool_use","stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":5}}""";
 
     private static string EndTurn(string text) =>
-        $$$"""{"id":"msg_{{{Guid.NewGuid():N}}}","type":"message","role":"assistant","model":"claude-opus-5-5","content":[{"type":"text","text":"{{{text}}}"}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":5}}""";
+        $$$"""{"id":"msg_{{{Guid.NewGuid():N}}}","type":"message","role":"assistant","model":"claude-sonnet-5-5","content":[{"type":"text","text":"{{{text}}}"}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":5}}""";
 
     private static string RepoRoot()
     {

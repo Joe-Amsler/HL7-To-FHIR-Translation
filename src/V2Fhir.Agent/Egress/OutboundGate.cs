@@ -106,7 +106,7 @@ public sealed record ToolOutcome(string ToolUseId, Payload Payload, bool IsError
 /// <summary>Agent configuration. The API key comes from the environment only.</summary>
 public sealed record AgentSettings(string ApiKey, string Model, Anthropic.Models.Beta.Messages.Effort Effort)
 {
-    public const string DefaultModel = "claude-opus-5-5";
+    public const string DefaultModel = "claude-sonnet-5-5";
 
     /// <summary>Returns settings with the effort for a task: medium for triage/explain, high for proposing code.</summary>
     public AgentSettings For(V2Fhir.Agent.AgentTask task) =>
