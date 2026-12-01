@@ -13,7 +13,7 @@
     <EmbeddedResource Include="..\..\ig\hl7.fhir.uv.v2mappings-1.0.0\ConceptMap-segment-*.json" LogicalName="ig.%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Terminology\Data\tho-v2-codesystems.txt" LogicalName="tho-v2-codesystems.txt" />
+    <EmbeddedResource Include="Terminology\Data\tho-v2-codes.json" LogicalName="tho-v2-codes.json" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="V2Fhir.Core.Tests" />

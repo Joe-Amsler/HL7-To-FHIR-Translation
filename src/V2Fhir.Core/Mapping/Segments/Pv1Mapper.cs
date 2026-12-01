@@ -89,9 +89,7 @@ public static class Pv1Mapper
             if (CodeConverter.ToCodeableConcept(ctx, rep, "Encounter.hospitalization.dietPreference", 114) is { } diet) Hosp(enc).DietPreference.Add(diet);
         }
 
-        var start = V2Read.TakeDateTime(ctx, pv1.Field(44).Rep(1).Comp(1), "Encounter.period.start", Ig);
-        var end = V2Read.TakeDateTime(ctx, pv1.Field(45).Rep(1).Comp(1), "Encounter.period.end", Ig);
-        if (start is not null || end is not null) enc.Period = new Period { Start = start, End = end };
+        enc.Period = V2Read.Period(ctx, pv1.Field(44).Rep(1).Comp(1), pv1.Field(45).Rep(1).Comp(1), "Encounter.period", Ig);
 
         return AddEncounter(ctx, enc, pv1);
     }
@@ -111,10 +109,11 @@ public static class Pv1Mapper
             }
             else
             {
-                // Not in the IG map: keep the site's code in its v2 table rather than guessing an ActCode.
-                enc.Class = new Coding(CodingSystems.V2Table(4), code);
-                ctx.Claim(V2Read.LeafPos(classComp), "Encounter.class", Ig);
-                ctx.Warn(IssueCodes.UnmappedCode, V2Read.LeafPos(classComp), "patient class not in IG ConceptMap table-hl70004-to-v3-actcode; kept as v2-0004 code");
+                // Not in the IG map (a site-local class): we cannot assert it is a v2-0004 or ActCode code. Encounter.class is
+                // required, so use the nullFlavor and leave PV1-2 Unmapped; a site codeMapOverride fixes it properly (MD-021).
+                enc.Class = new Coding("http://terminology.hl7.org/CodeSystem/v3-NullFlavor", "UNK", "unknown");
+                ctx.Warn(IssueCodes.UnmappedCode, V2Read.LeafPos(classComp),
+                    "patient class not in IG ConceptMap table-hl70004-to-v3-actcode or site overrides; Encounter.class set to v3-NullFlavor#UNK");
             }
         }
         else

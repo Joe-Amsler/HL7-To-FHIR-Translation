@@ -35,7 +35,7 @@ public sealed partial class CodingSystems
     [GeneratedRegex(@"^HL7(\d{4})$", RegexOptions.CultureInvariant)]
     private static partial Regex Hl7Table();
 
-    private static readonly FrozenSet<string> ThoV2 = LoadThoV2();
+    private static readonly FrozenDictionary<string, (bool Complete, FrozenSet<string> Codes)> ThoV2 = LoadThoV2();
 
     /// <summary>URI for an HL7 v2 table number, e.g. 1 → http://terminology.hl7.org/CodeSystem/v2-0001.</summary>
     public static string V2Table(int table) => $"http://terminology.hl7.org/CodeSystem/v2-{table:D4}";
@@ -44,18 +44,32 @@ public sealed partial class CodingSystems
     /// The THO code system for a v2 table, or null when HL7 Terminology has none (user-defined tables such as 0023 or 0296).
     /// We never invent a v2-nnnn URI that does not exist (MD-025).
     /// </summary>
-    public static string? KnownV2Table(int table) => ThoV2.Contains(V2Table(table)) ? V2Table(table) : null;
+    public static string? KnownV2Table(int table) => ThoV2.ContainsKey(V2Table(table)) ? V2Table(table) : null;
 
     /// <summary>System for a table's codes: site config "HL7nnnn" first, then THO; null if neither knows it.</summary>
     public string? ForTable(int table) =>
         _site.TryGetValue($"HL7{table:D4}", out var site) ? site : KnownV2Table(table);
 
-    private static FrozenSet<string> LoadThoV2()
+    /// <summary>
+    /// Whether <paramref name="code"/> exists in a THO v2 code system: true/false for complete code systems,
+    /// null when <paramref name="system"/> is not a THO v2 table or its content is not complete (cannot tell).
+    /// </summary>
+    public static bool? V2CodeExists(string system, string code) =>
+        ThoV2.TryGetValue(system, out var t) && t.Complete ? t.Codes.Contains(code) : null;
+
+    private static FrozenDictionary<string, (bool, FrozenSet<string>)> LoadThoV2()
     {
-        using var s = typeof(CodingSystems).Assembly.GetManifestResourceStream("tho-v2-codesystems.txt")!;
-        using var r = new StreamReader(s);
-        return r.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            .Where(l => !l.StartsWith('#')).ToFrozenSet(StringComparer.Ordinal);
+        using var s = typeof(CodingSystems).Assembly.GetManifestResourceStream("tho-v2-codes.json")!;
+        using var doc = System.Text.Json.JsonDocument.Parse(s);
+        var result = new Dictionary<string, (bool, FrozenSet<string>)>(StringComparer.Ordinal);
+        foreach (var t in doc.RootElement.GetProperty("tables").EnumerateObject())
+        {
+            var complete = t.Value.GetProperty("content").GetString() == "complete";
+            var codes = t.Value.GetProperty("codes").EnumerateArray().Select(c => c.GetString()!).ToFrozenSet(StringComparer.Ordinal);
+            result[V2Table(int.Parse(t.Name, System.Globalization.CultureInfo.InvariantCulture))] = (complete, codes);
+        }
+
+        return result.ToFrozenDictionary(StringComparer.Ordinal);
     }
 
     /// <summary>Returns the system URI, or null when the coding system name is unknown (caller reports it).</summary>

@@ -95,6 +95,7 @@ public static class EntityConverters
         const string ig = IgMaps.PlLocation;
         if (!pl.HasValue)
         {
+            if (pl.IsExplicitNull) ctx.Claim(V2Read.LeafPos(pl.Comp(1)), $"{path}(Location)", ig); // "" → reported as ExplicitNull
             return null;
         }
 

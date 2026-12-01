@@ -21,8 +21,16 @@ public enum FieldStatus
 
 public enum MessageOutcome
 {
+    /// <summary>Bundle produced; no warnings or errors and nothing unmapped.</summary>
     Success,
+
+    /// <summary>Bundle produced; there are warnings or unmapped positions to review.</summary>
     SuccessWithWarnings,
+
+    /// <summary>Bundle produced, but some elements could not be mapped because of errors (e.g. an invalid date).</summary>
+    CompletedWithErrors,
+
+    /// <summary>No Bundle: the message could not be parsed, its type is unsupported, or output failed validation.</summary>
     Failed,
 }
 

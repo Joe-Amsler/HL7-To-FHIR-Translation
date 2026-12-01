@@ -105,6 +105,7 @@ public static class DemographicConverters
     public static ContactPoint? ToContactPoint(MappingContext ctx, V2Repetition xtn, string path, ContactPoint.ContactPointUse? defaultUse)
     {
         const string ig = IgMaps.XtnContactPoint;
+        var mark = ctx.Mark();
         var cp = new ContactPoint();
         var equip = V2Read.Peek(xtn, 3);
         var isEmail = equip is "Internet" or "X.400";
@@ -178,9 +179,20 @@ public static class DemographicConverters
 
         if (cp.ValueElement is not null && cp.System is null)
         {
-            // FHIR cpt-2: a system is required when a value is present. IG: data-absent-reason "unknown".
-            cp.SystemElement = new Code<ContactPoint.ContactPointSystem>();
-            cp.SystemElement.Extension.Add(DataAbsent("unknown"));
+            // FHIR cpt-2: a system is required when a value is present. The IG's data-absent-reason on system fails R4
+            // validation (required binding), so we use the site's default or do not emit the ContactPoint (MD-027).
+            if (ctx.Profile.DefaultTelecomSystem is { } def)
+            {
+                cp.System = Hl7.Fhir.Utility.EnumUtility.ParseLiteral<ContactPoint.ContactPointSystem>(def);
+                ctx.Info(Diagnostics.IssueCodes.SiteDefaultApplied, xtn.Position, "no telecom equipment type; site defaultTelecomSystem applied");
+            }
+            else
+            {
+                ctx.Warn(Diagnostics.IssueCodes.RequiredSourceMissing, xtn.Position,
+                    "telecom has a number but no equipment type (XTN.3) and no defaultTelecomSystem is configured; not emitted");
+                ctx.Rollback(mark);
+                return null;
+            }
         }
 
         if (xtn.Comp(2).HasValue)
@@ -193,9 +205,7 @@ public static class DemographicConverters
             cp.Use = defaultUse; // IG PID-13 → home / PID-14 → work when XTN.2 is not valued
         }
 
-        var start = V2Read.TakeDateTime(ctx, xtn.Comp(13), $"{path}.period.start", ig);
-        var end = V2Read.TakeDateTime(ctx, xtn.Comp(14), $"{path}.period.end", ig);
-        if (start is not null || end is not null) cp.Period = new Period { Start = start, End = end };
+        cp.Period = V2Read.Period(ctx, xtn.Comp(13), xtn.Comp(14), $"{path}.period", ig);
 
         if (V2Read.Peek(xtn, 18) is { } rank)
         {
@@ -231,21 +241,13 @@ public static class DemographicConverters
 
     private static Period? ReadPeriod(MappingContext ctx, V2Repetition r, int drComp, int startComp, int endComp, string path, string ig)
     {
-        string? start;
-        string? end;
         if (V2Read.Valued(r, startComp) || V2Read.Valued(r, endComp))
         {
-            start = V2Read.TakeDateTime(ctx, r.Comp(startComp), $"{path}.start", ig);
-            end = V2Read.TakeDateTime(ctx, r.Comp(endComp), $"{path}.end", ig);
-        }
-        else
-        {
-            var dr = r.Comp(drComp).AsComposite(); // DR: start & end as subcomponents
-            start = V2Read.TakeDateTime(ctx, dr.Comp(1), $"{path}.start", ig);
-            end = V2Read.TakeDateTime(ctx, dr.Comp(2), $"{path}.end", ig);
+            return V2Read.Period(ctx, r.Comp(startComp), r.Comp(endComp), path, ig);
         }
 
-        return start is null && end is null ? null : new Period { Start = start, End = end };
+        var dr = r.Comp(drComp).AsComposite(); // DR: start & end as subcomponents
+        return V2Read.Period(ctx, dr.Comp(1), dr.Comp(2), path, ig);
     }
 
     private static bool HasContent(HumanName n) =>

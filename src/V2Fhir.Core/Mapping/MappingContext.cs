@@ -106,6 +106,9 @@ public sealed class MappingContext
     /// <summary>Records that <paramref name="position"/> (and everything under it) was mapped to <paramref name="fhirPath"/>.</summary>
     public void Claim(V2Position position, string fhirPath, string igMap) => _claims.Add(new Claim(position, fhirPath, igMap, null));
 
+    /// <summary>Withdraws claims on exactly this position (used when a value turns out not to be usable after all).</summary>
+    public void Unclaim(V2Position position) => _claims.RemoveAll(c => c.Position == position);
+
     /// <summary>Records that <paramref name="position"/> was deliberately not mapped.</summary>
     public void Ignore(V2Position position, string reason) => _claims.Add(new Claim(position, null, null, reason));
 

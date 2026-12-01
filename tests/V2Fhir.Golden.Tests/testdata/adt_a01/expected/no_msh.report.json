@@ -1,0 +1,25 @@
+{
+  "messageIndex": 0,
+  "messageHash": "8cc7f66bb3a17635",
+  "outputMode": "message",
+  "outcome": "failed",
+  "summary": {
+    "populated": 0,
+    "mapped": 0,
+    "ignored": 0,
+    "explicitNull": 0,
+    "unmapped": 0,
+    "errors": 1,
+    "warnings": 0
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "code": "parse.missing-msh",
+      "stage": "parse",
+      "detail": "message does not start with an MSH segment"
+    }
+  ],
+  "unhandledSegments": [],
+  "fields": []
+}

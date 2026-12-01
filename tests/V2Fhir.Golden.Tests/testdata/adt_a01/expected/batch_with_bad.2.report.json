@@ -1,0 +1,27 @@
+{
+  "messageIndex": 2,
+  "messageHash": "9d81472dad8bedfc",
+  "messageType": "ORU^R01",
+  "outputMode": "message",
+  "outcome": "failed",
+  "summary": {
+    "populated": 0,
+    "mapped": 0,
+    "ignored": 0,
+    "explicitNull": 0,
+    "unmapped": 0,
+    "errors": 1,
+    "warnings": 0
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "code": "detect.unsupported-message-type",
+      "stage": "detect",
+      "position": "MSH[1]-9",
+      "detail": "no mapper registered for this message type; supported: ADT^A01"
+    }
+  ],
+  "unhandledSegments": [],
+  "fields": []
+}

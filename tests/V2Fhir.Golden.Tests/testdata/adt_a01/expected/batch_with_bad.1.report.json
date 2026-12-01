@@ -1,0 +1,25 @@
+{
+  "messageIndex": 1,
+  "messageHash": "e591c8c6ab5439a7",
+  "outputMode": "message",
+  "outcome": "failed",
+  "summary": {
+    "populated": 0,
+    "mapped": 0,
+    "ignored": 0,
+    "explicitNull": 0,
+    "unmapped": 0,
+    "errors": 1,
+    "warnings": 0
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "code": "parse.bad-segment-name",
+      "stage": "parse",
+      "detail": "segment 3 does not start with a valid segment name followed by the field separator"
+    }
+  ],
+  "unhandledSegments": [],
+  "fields": []
+}

@@ -158,10 +158,11 @@ public sealed class TranslationPipeline
 
         // An error from parsing/detection/validation fails the message. Mapping-level errors on single
         // elements (e.g. one bad date) are reported but do not discard the rest of the message.
-        var fatal = issues.Any(i => i.Severity == IssueSeverity.Error && i.Stage is "ingest" or "parse" or "detect" or "validate" || i.Code == IssueCodes.MapperException);
-        var outcome = fatal || fields.Count == 0 && errors > 0
-            ? MessageOutcome.Failed
-            : errors + warnings > 0 || fields.Any(f => f.Status == FieldStatus.Unmapped) ? MessageOutcome.SuccessWithWarnings : MessageOutcome.Success;
+        var fatal = issues.Any(i => i.Severity == IssueSeverity.Error && i.Stage is "ingest" or "parse" or "detect" or "structure" or "validate" || i.Code == IssueCodes.MapperException);
+        var outcome = fatal || fields.Count == 0 && errors > 0 ? MessageOutcome.Failed
+            : errors > 0 ? MessageOutcome.CompletedWithErrors
+            : warnings > 0 || fields.Any(f => f.Status == FieldStatus.Unmapped) ? MessageOutcome.SuccessWithWarnings
+            : MessageOutcome.Success;
 
         return new TranslationReport
         {

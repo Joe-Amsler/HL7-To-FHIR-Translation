@@ -43,12 +43,7 @@ public static class IdentifierConverter
             }
         }
 
-        var start = V2Read.TakeDateTime(ctx, cx.Comp(7), $"{path}.period.start", ig);
-        var end = V2Read.TakeDateTime(ctx, cx.Comp(8), $"{path}.period.end", ig);
-        if (start is not null || end is not null)
-        {
-            id.Period = new Period { Start = start, End = end };
-        }
+        id.Period = V2Read.Period(ctx, cx.Comp(7), cx.Comp(8), $"{path}.period", ig);
 
         return id;
     }

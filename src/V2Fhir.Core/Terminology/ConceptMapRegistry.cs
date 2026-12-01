@@ -35,6 +35,15 @@ public sealed class ConceptMapRegistry
 {
     private readonly FrozenDictionary<string, FrozenDictionary<string, MapResult>> _maps;
 
+    /// <summary>
+    /// MD-027: table 0202 "CP" (cellular or mobile phone) gets ContactPoint.system = phone; the IG map gives only use = mobile,
+    /// and FHIR requires a system whenever a value is present.
+    /// </summary>
+    private static readonly (string Map, string Code, string System, string Target)[] Supplements =
+    [
+        ("table-hl70202-to-contact-point-system", "CP", "http://hl7.org/fhir/contact-point-system", "phone"),
+    ];
+
     private ConceptMapRegistry(FrozenDictionary<string, FrozenDictionary<string, MapResult>> maps) => _maps = maps;
 
     public static ConceptMapRegistry LoadEmbedded(IReadOnlyList<CodeMapOverride>? overrides = null)
@@ -47,6 +56,13 @@ public sealed class ConceptMapRegistry
             using var doc = JsonDocument.Parse(stream);
             var id = doc.RootElement.GetProperty("id").GetString()!;
             maps[id] = ReadGroups(doc.RootElement);
+        }
+
+        // Project supplements to IG maps, each a documented deviation in docs/mapping-decisions.md.
+        foreach (var (mapId, code, system, target) in Supplements)
+        {
+            var existing = maps[mapId].GetValueOrDefault(code) ?? new MapResult(MapOutcome.NotInMap, []);
+            maps[mapId][code] = new MapResult(MapOutcome.Mapped, [.. existing.Targets, new MapTarget(system, target, null, false)]);
         }
 
         foreach (var o in overrides ?? [])

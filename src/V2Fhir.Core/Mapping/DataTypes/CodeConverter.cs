@@ -128,6 +128,15 @@ public static class CodeConverter
             }
         }
 
+        // Never assert a code in an HL7 table that does not contain it (MD-025): drop the system, keep the code, report it.
+        if (system is not null && code is not null && CodingSystems.V2CodeExists(system, code) == false)
+        {
+            ctx.Warn(IssueCodes.UnmappedCode, V2Read.LeafPos(cwe.Comp(codeC)),
+                "code is not in the HL7 Terminology code system for this table; coding written without a system");
+            if (sysComp.HasValue) ctx.Unclaim(V2Read.LeafPos(sysComp));
+            system = null;
+        }
+
         var coding = new Coding(system, code, display);
         if (V2Read.Take(ctx, cwe, versionC, $"{path}.version", ig) is { } version)
         {

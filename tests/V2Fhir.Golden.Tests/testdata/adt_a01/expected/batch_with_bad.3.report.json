@@ -1,0 +1,26 @@
+{
+  "messageIndex": 3,
+  "messageHash": "d0c2a20e779b5120",
+  "outputMode": "message",
+  "outcome": "failed",
+  "summary": {
+    "populated": 0,
+    "mapped": 0,
+    "ignored": 0,
+    "explicitNull": 0,
+    "unmapped": 0,
+    "errors": 1,
+    "warnings": 0
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "code": "parse.bad-encoding-characters",
+      "stage": "parse",
+      "position": "MSH[1]-2",
+      "detail": "delimiters must be distinct"
+    }
+  ],
+  "unhandledSegments": [],
+  "fields": []
+}

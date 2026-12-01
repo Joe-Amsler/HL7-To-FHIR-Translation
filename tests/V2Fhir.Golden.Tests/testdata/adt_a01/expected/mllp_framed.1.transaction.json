@@ -1,0 +1,310 @@
+{
+  "resourceType": "Bundle",
+  "id": "00000000-0000-4000-8000-000000000001",
+  "identifier": {
+    "system": "https://fhir.example-hospital.test/sid/v2-message-control-id",
+    "value": "MLP0002"
+  },
+  "type": "transaction",
+  "timestamp": "2026-01-15T08:30:00-05:00",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:59af4cbc-8ab3-5c49-a943-a6c50ab381f4",
+      "resource": {
+        "resourceType": "Organization",
+        "identifier": [
+          {
+            "system": "https://fhir.example-hospital.test/sid/facility",
+            "value": "EXFAC"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Organization",
+        "ifNoneExist": "identifier=https%3A%2F%2Ffhir.example-hospital.test%2Fsid%2Ffacility%7CEXFAC"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8cd15879-3e18-55fb-af06-f9d603927599",
+      "resource": {
+        "resourceType": "Organization",
+        "identifier": [
+          {
+            "value": "EXRECVFAC"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Organization"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ac701e20-f26b-597d-9fee-e5a75c1f2479",
+      "resource": {
+        "resourceType": "MessageHeader",
+        "meta": {
+          "tag": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0103",
+              "code": "P"
+            }
+          ]
+        },
+        "eventCoding": {
+          "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+          "code": "A01"
+        },
+        "destination": [
+          {
+            "name": "EXRECV",
+            "_endpoint": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+                  "valueCode": "unknown"
+                }
+              ]
+            },
+            "receiver": {
+              "reference": "urn:uuid:8cd15879-3e18-55fb-af06-f9d603927599"
+            }
+          }
+        ],
+        "sender": {
+          "reference": "urn:uuid:59af4cbc-8ab3-5c49-a943-a6c50ab381f4"
+        },
+        "source": {
+          "name": "EXADT",
+          "_endpoint": {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+                "valueCode": "unknown"
+              }
+            ]
+          }
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:9a9609cc-1898-55a0-95e2-7bb967c4e898"
+          },
+          {
+            "reference": "urn:uuid:43518318-f30c-5fcc-879d-399b8e993003"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MessageHeader"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b887217a-690e-5f15-b39c-781accb53ed6",
+      "resource": {
+        "resourceType": "Provenance",
+        "target": [
+          {
+            "reference": "urn:uuid:ac701e20-f26b-597d-9fee-e5a75c1f2479"
+          }
+        ],
+        "recorded": "2026-01-15T08:30:00-05:00",
+        "activity": {
+          "coding": [
+            {
+              "display": "message - ADT^A01^ADT_A01"
+            }
+          ]
+        },
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:59af4cbc-8ab3-5c49-a943-a6c50ab381f4"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a9079271-c727-5c6e-9a0b-7a8dd6460b77",
+      "resource": {
+        "resourceType": "Provenance",
+        "target": [
+          {
+            "reference": "urn:uuid:ac701e20-f26b-597d-9fee-e5a75c1f2479"
+          }
+        ],
+        "recorded": "2026-01-15T08:29:00-05:00",
+        "activity": {
+          "coding": [
+            {
+              "display": "event - ADT^A01"
+            }
+          ]
+        },
+        "agent": [
+          {
+            "who": {
+              "reference": "urn:uuid:59af4cbc-8ab3-5c49-a943-a6c50ab381f4"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9a9609cc-1898-55a0-95e2-7bb967c4e898",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR"
+                }
+              ]
+            },
+            "system": "https://fhir.example-hospital.test/sid/mrn",
+            "value": "MRN20002"
+          }
+        ],
+        "name": [
+          {
+            "family": "TESTPATIENT",
+            "given": [
+              "BETA"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1990-01-01"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient?identifier=https%3A%2F%2Ffhir.example-hospital.test%2Fsid%2Fmrn%7CMRN20002"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:43518318-f30c-5fcc-879d-399b8e993003",
+      "resource": {
+        "resourceType": "Encounter",
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "VN"
+                }
+              ]
+            },
+            "system": "https://fhir.example-hospital.test/sid/visit-number",
+            "value": "VN2001"
+          }
+        ],
+        "status": "in-progress",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB"
+        },
+        "subject": {
+          "reference": "urn:uuid:9a9609cc-1898-55a0-95e2-7bb967c4e898"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter?identifier=https%3A%2F%2Ffhir.example-hospital.test%2Fsid%2Fvisit-number%7CVN2001"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e3cdc5c7-0709-568d-8274-e549f01b3450",
+      "resource": {
+        "resourceType": "Device",
+        "deviceName": [
+          {
+            "name": "v2fhir",
+            "type": "manufacturer-name"
+          }
+        ],
+        "version": [
+          {
+            "value": "0.1.0"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Device"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f3fde048-c515-5860-82fe-9a89f5474f3e",
+      "resource": {
+        "resourceType": "Provenance",
+        "target": [
+          {
+            "reference": "urn:uuid:59af4cbc-8ab3-5c49-a943-a6c50ab381f4"
+          },
+          {
+            "reference": "urn:uuid:8cd15879-3e18-55fb-af06-f9d603927599"
+          },
+          {
+            "reference": "urn:uuid:ac701e20-f26b-597d-9fee-e5a75c1f2479"
+          },
+          {
+            "reference": "urn:uuid:9a9609cc-1898-55a0-95e2-7bb967c4e898"
+          },
+          {
+            "reference": "urn:uuid:43518318-f30c-5fcc-879d-399b8e993003"
+          }
+        ],
+        "recorded": "2026-01-15T14:00:00+00:00",
+        "activity": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/uv/v2mappings/CodeSystem/provenance-activity-type-v2-to-fhir",
+              "code": "v2-fhir-transformation"
+            }
+          ]
+        },
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "assembler"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:e3cdc5c7-0709-568d-8274-e549f01b3450"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    }
+  ]
+}

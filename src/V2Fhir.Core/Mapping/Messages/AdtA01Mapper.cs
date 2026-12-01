@@ -29,13 +29,14 @@ public sealed class AdtA01Mapper : IMessageMapper
         }
         else
         {
-            ctx.Warn(IssueCodes.RequiredSourceMissing, null, "ADT_A01 requires an EVN segment; event Provenance not created");
+            // EVN is required by v2 but only feeds Provenance; we accept its absence with a warning (MD-026).
+            ctx.Warn(IssueCodes.MissingRequiredSegment, new Parsing.V2Position("EVN", 1), "ADT_A01 requires an EVN segment; event Provenance not created");
         }
 
         var pid = m.First("PID");
         if (pid is null)
         {
-            ctx.Error(IssueCodes.RequiredSourceMissing, null, "ADT_A01 requires a PID segment; no Patient can be created");
+            ctx.Error(IssueCodes.MissingRequiredSegment, new Parsing.V2Position("PID", 1), "ADT_A01 requires a PID segment", stage: "structure");
             return;
         }
 
@@ -50,7 +51,7 @@ public sealed class AdtA01Mapper : IMessageMapper
         }
         else
         {
-            ctx.Error(IssueCodes.RequiredSourceMissing, null, "ADT_A01 requires a PV1 segment; no Encounter created");
+            ctx.Error(IssueCodes.MissingRequiredSegment, new Parsing.V2Position("PV1", 1), "ADT_A01 requires a PV1 segment", stage: "structure");
         }
 
         // A second PID/PV1/EVN in one message is not part of the ADT_A01 structure: left Unmapped by the completeness pass.

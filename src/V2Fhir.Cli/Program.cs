@@ -72,7 +72,7 @@ public static class Program
 
         outDir.Create();
         var pipeline = new TranslationPipeline(profile, logger: logger);
-        int ok = 0, warn = 0, failed = 0;
+        int ok = 0, warn = 0, partial = 0, failed = 0;
         foreach (var file in files)
         {
             var stem = Path.GetFileNameWithoutExtension(file.Name);
@@ -90,6 +90,7 @@ public static class Program
                 {
                     case MessageOutcome.Success: ok++; break;
                     case MessageOutcome.SuccessWithWarnings: warn++; break;
+                    case MessageOutcome.CompletedWithErrors: partial++; break;
                     default: failed++; break;
                 }
 
@@ -99,8 +100,8 @@ public static class Program
             }
         }
 
-        Console.WriteLine($"total: {ok + warn + failed} messages, {ok} ok, {warn} with warnings, {failed} failed");
-        return failed > 0 ? 1 : 0;
+        Console.WriteLine($"total: {ok + warn + partial + failed} messages, {ok} ok, {warn} with warnings, {partial} with errors, {failed} failed");
+        return failed + partial > 0 ? 1 : 0;
     }
 
     private static Command ValidateCommand()

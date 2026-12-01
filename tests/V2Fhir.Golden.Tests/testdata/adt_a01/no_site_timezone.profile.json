@@ -1,0 +1,41 @@
+{
+  // Test profile without a site time zone (sidecar for no_site_timezone.hl7).
+  // Example site profile. Every URI here uses the reserved .test domain (RFC 2606): replace with your organisation's real systems.
+  // Changing idNamespace changes every generated resource id.
+  "idNamespace": "6f1c7e1a-2b7d-4c39-9d63-0e8a7f4b5c21",
+  "defaultTimeZone": null,
+  "messageControlIdSystem": "https://fhir.example-hospital.test/sid/v2-message-control-id",
+  "transformer": {
+    "name": "v2fhir",
+    "version": "0.1.0",
+    "organizationName": "Example Integration Team"
+  },
+  "identifierSystems": [
+    { "namespaceId": "EXHOSP", "system": "https://fhir.example-hospital.test/sid/mrn" },
+    { "namespaceId": "EXVISIT", "system": "https://fhir.example-hospital.test/sid/visit-number" },
+    { "namespaceId": "EXACCT", "system": "https://fhir.example-hospital.test/sid/account-number" },
+    { "namespaceId": "EXDOC", "system": "https://fhir.example-hospital.test/sid/staff-id" },
+    { "namespaceId": "EXFAC", "system": "https://fhir.example-hospital.test/sid/facility" }
+  ],
+  "patientIdentityTypes": [ "MR" ],
+  "codingSystems": {
+    "99EXSVC": "https://fhir.example-hospital.test/CodeSystem/hospital-service"
+  },
+  "codeMapOverrides": [],
+  "zSegments": [
+    {
+      "segment": "ZPI",
+      "fields": [
+        { "field": 1, "action": "ignore", "reason": "set ID, no meaning outside the message" },
+        {
+          "field": 2,
+          "action": "extension",
+          "target": "patient",
+          "url": "https://fhir.example-hospital.test/StructureDefinition/preferred-pharmacy",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "ignoredFields": []
+}

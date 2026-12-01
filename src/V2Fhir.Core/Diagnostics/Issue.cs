@@ -43,6 +43,9 @@ public static class IssueCodes
     public const string MissingMessageType = "detect.missing-message-type";
     public const string UnsupportedMessageType = "detect.unsupported-message-type";
 
+    // Structure
+    public const string MissingRequiredSegment = "structure.missing-required-segment";
+
     // Data types
     public const string BadDateTime = "datatype.bad-datetime";
     public const string MissingTimeZone = "datatype.missing-timezone";
@@ -56,6 +59,8 @@ public static class IssueCodes
     // Mapping
     public const string RequiredSourceMissing = "map.required-source-missing";
     public const string NullFlavorUsed = "map.nullflavor-used";
+    public const string SiteDefaultApplied = "map.site-default-applied";
+    public const string InvertedPeriod = "map.inverted-period";
     public const string UnmappedCode = "map.unmapped-code";
     public const string UnknownCodingSystem = "map.unknown-coding-system";
     public const string UnresolvedIdentifierSystem = "map.unresolved-identifier-system";

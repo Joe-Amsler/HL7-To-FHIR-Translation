@@ -1,0 +1,379 @@
+{
+  "messageIndex": 4,
+  "messageHash": "1375f7f2921fcd06",
+  "messageType": "ADT^A01",
+  "igMessageMap": "message-adt-a01-to-bundle",
+  "outputMode": "message",
+  "outcome": "success",
+  "summary": {
+    "populated": 28,
+    "mapped": 20,
+    "ignored": 8,
+    "explicitNull": 0,
+    "unmapped": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "issues": [],
+  "unhandledSegments": [],
+  "fields": [
+    {
+      "position": "MSH[1]-1[1].1.1",
+      "field": "MSH-1",
+      "length": 1,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "field separator: defines the encoding, not content"
+    },
+    {
+      "position": "MSH[1]-2[1].1.1",
+      "field": "MSH-2",
+      "length": 4,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "encoding characters: define the encoding, not content"
+    },
+    {
+      "position": "MSH[1]-3[1].1.1",
+      "field": "MSH-3",
+      "fieldName": "Sending Application",
+      "dataType": "HD",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.source.name"
+      ],
+      "igMaps": [
+        "datatype-hd-endpoint-to-messageheader-source"
+      ]
+    },
+    {
+      "position": "MSH[1]-4[1].1.1",
+      "field": "MSH-4",
+      "fieldName": "Sending Facility",
+      "dataType": "HD",
+      "length": 5,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.sender(Organization).identifier[1].value"
+      ],
+      "igMaps": [
+        "datatype-hd-to-organization"
+      ]
+    },
+    {
+      "position": "MSH[1]-5[1].1.1",
+      "field": "MSH-5",
+      "fieldName": "Receiving Application",
+      "dataType": "HD",
+      "length": 6,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.destination.name"
+      ],
+      "igMaps": [
+        "datatype-hd-endpoint-to-messageheader-destination"
+      ]
+    },
+    {
+      "position": "MSH[1]-6[1].1.1",
+      "field": "MSH-6",
+      "fieldName": "Receiving Facility",
+      "dataType": "HD",
+      "length": 9,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.destination.receiver(Organization).identifier[1].value"
+      ],
+      "igMaps": [
+        "datatype-hd-to-organization"
+      ]
+    },
+    {
+      "position": "MSH[1]-7[1].1.1",
+      "field": "MSH-7",
+      "fieldName": "Date/Time of Message",
+      "dataType": "DTM",
+      "length": 19,
+      "status": "mapped",
+      "fhirPaths": [
+        "Bundle.timestamp"
+      ],
+      "igMaps": [
+        "segment-msh-to-bundle"
+      ]
+    },
+    {
+      "position": "MSH[1]-9[1].1.1",
+      "field": "MSH-9",
+      "fieldName": "Message Type",
+      "dataType": "MSG",
+      "length": 3,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "message code is implied by the trigger event (MD-023)"
+    },
+    {
+      "position": "MSH[1]-9[1].2.1",
+      "field": "MSH-9",
+      "fieldName": "Message Type",
+      "dataType": "MSG",
+      "length": 3,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.eventCoding.code"
+      ],
+      "igMaps": [
+        "datatype-msg-to-coding"
+      ]
+    },
+    {
+      "position": "MSH[1]-9[1].3.1",
+      "field": "MSH-9",
+      "fieldName": "Message Type",
+      "dataType": "MSG",
+      "length": 7,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "message structure is implied by the trigger event and IG message map (MD-023)"
+    },
+    {
+      "position": "MSH[1]-10[1].1.1",
+      "field": "MSH-10",
+      "fieldName": "Message Control ID",
+      "dataType": "ST",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Bundle.identifier.value"
+      ],
+      "igMaps": [
+        "segment-msh-to-bundle"
+      ]
+    },
+    {
+      "position": "MSH[1]-11[1].1.1",
+      "field": "MSH-11",
+      "fieldName": "Processing ID",
+      "dataType": "PT",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "MessageHeader.meta.tag[1].code"
+      ],
+      "igMaps": [
+        "datatype-pt-to-meta"
+      ]
+    },
+    {
+      "position": "MSH[1]-12[1].1.1",
+      "field": "MSH-12",
+      "length": 5,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "v2 version: no FHIR target in IG 1.0.0; the FHIR output is version-independent"
+    },
+    {
+      "position": "EVN[1]-1[1].1.1",
+      "field": "EVN-1",
+      "length": 3,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "EVN-1 event type code is retained for backward compatibility only and duplicates MSH-9.2"
+    },
+    {
+      "position": "EVN[1]-2[1].1.1",
+      "field": "EVN-2",
+      "fieldName": "Recorded Date/Time",
+      "dataType": "DTM",
+      "length": 19,
+      "status": "mapped",
+      "fhirPaths": [
+        "Provenance.recorded"
+      ],
+      "igMaps": [
+        "segment-evn-to-provenance"
+      ]
+    },
+    {
+      "position": "PID[1]-1[1].1.1",
+      "field": "PID-1",
+      "length": 1,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "set ID: segment sequence number, no FHIR meaning"
+    },
+    {
+      "position": "PID[1]-3[1].1.1",
+      "field": "PID-3",
+      "fieldName": "Patient Identifier List",
+      "dataType": "CX",
+      "length": 8,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.identifier.value"
+      ],
+      "igMaps": [
+        "datatype-cx-to-identifier"
+      ]
+    },
+    {
+      "position": "PID[1]-3[1].4.1",
+      "field": "PID-3",
+      "fieldName": "Patient Identifier List",
+      "dataType": "CX",
+      "length": 6,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.identifier.system"
+      ],
+      "igMaps": [
+        "datatype-hd-to-uri"
+      ]
+    },
+    {
+      "position": "PID[1]-3[1].5.1",
+      "field": "PID-3",
+      "fieldName": "Patient Identifier List",
+      "dataType": "CX",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.identifier.type.coding.code"
+      ],
+      "igMaps": [
+        "table-hl70203-to-v2-0203"
+      ]
+    },
+    {
+      "position": "PID[1]-5[1].1.1",
+      "field": "PID-5",
+      "fieldName": "Patient Name",
+      "dataType": "XPN",
+      "length": 11,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.name.family"
+      ],
+      "igMaps": [
+        "datatype-xpn-to-humanname"
+      ]
+    },
+    {
+      "position": "PID[1]-5[1].2.1",
+      "field": "PID-5",
+      "fieldName": "Patient Name",
+      "dataType": "XPN",
+      "length": 4,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.name.given[1]"
+      ],
+      "igMaps": [
+        "datatype-xpn-to-humanname"
+      ]
+    },
+    {
+      "position": "PID[1]-7[1].1.1",
+      "field": "PID-7",
+      "fieldName": "Date/Time of Birth",
+      "dataType": "DTM",
+      "length": 8,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.birthDate"
+      ],
+      "igMaps": [
+        "segment-pid-to-patient"
+      ]
+    },
+    {
+      "position": "PID[1]-8[1].1.1",
+      "field": "PID-8",
+      "fieldName": "Administrative Sex",
+      "dataType": "CWE",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Patient.gender"
+      ],
+      "igMaps": [
+        "table-hl70001-to-administrative-gender"
+      ]
+    },
+    {
+      "position": "PV1[1]-1[1].1.1",
+      "field": "PV1-1",
+      "length": 1,
+      "status": "ignored",
+      "fhirPaths": [],
+      "igMaps": [],
+      "reason": "set ID: segment sequence number, no FHIR meaning"
+    },
+    {
+      "position": "PV1[1]-2[1].1.1",
+      "field": "PV1-2",
+      "fieldName": "Patient Class",
+      "dataType": "CWE",
+      "length": 1,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.class",
+        "Encounter.status"
+      ],
+      "igMaps": [
+        "table-hl70004-to-v3-actcode",
+        "table-hl70004-to-encounter-status"
+      ]
+    },
+    {
+      "position": "PV1[1]-19[1].1.1",
+      "field": "PV1-19",
+      "fieldName": "Visit Number",
+      "dataType": "CX",
+      "length": 6,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.identifier.value"
+      ],
+      "igMaps": [
+        "datatype-cx-to-identifier"
+      ]
+    },
+    {
+      "position": "PV1[1]-19[1].4.1",
+      "field": "PV1-19",
+      "fieldName": "Visit Number",
+      "dataType": "CX",
+      "length": 7,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.identifier.system"
+      ],
+      "igMaps": [
+        "datatype-hd-to-uri"
+      ]
+    },
+    {
+      "position": "PV1[1]-19[1].5.1",
+      "field": "PV1-19",
+      "fieldName": "Visit Number",
+      "dataType": "CX",
+      "length": 2,
+      "status": "mapped",
+      "fhirPaths": [
+        "Encounter.identifier.type.coding.code"
+      ],
+      "igMaps": [
+        "table-hl70203-to-v2-0203"
+      ]
+    }
+  ]
+}

@@ -42,6 +42,12 @@ public sealed record SiteProfile
     /// </summary>
     public NationalIdRule? Pid19 { get; init; } = new() { System = "http://hl7.org/fhir/sid/us-ssn", TypeCode = "SS" };
 
+    /// <summary>
+    /// ContactPoint.system to assume when an XTN has a number but neither XTN.3 (equipment type) nor XTN.4 (email),
+    /// as in many pre-v2.7 feeds. A site assumption, so it is config; null = such telecoms are reported and not emitted (MD-027).
+    /// </summary>
+    public string? DefaultTelecomSystem { get; init; }
+
     /// <summary>Standard fields the site deliberately ignores, e.g. "PID-19" (with a reason for the report).</summary>
     public IReadOnlyList<IgnoredField> IgnoredFields { get; init; } = [];
 
@@ -89,6 +95,8 @@ public sealed record SiteProfile
         if (DefaultTimeZone is not null && !TimeZoneInfo.TryFindSystemTimeZoneById(DefaultTimeZone, out _))
             errors.Add("defaultTimeZone is not a known IANA time zone");
         if (string.IsNullOrWhiteSpace(Transformer.Name)) errors.Add("transformer.name is required");
+        if (DefaultTelecomSystem is not null && DefaultTelecomSystem is not ("phone" or "fax" or "email" or "pager" or "url" or "sms" or "other"))
+            errors.Add("defaultTelecomSystem must be a FHIR contact-point-system code");
 
         foreach (var r in IdentifierSystems)
         {
