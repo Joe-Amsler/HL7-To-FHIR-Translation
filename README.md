@@ -126,7 +126,9 @@ dotnet run --project src/V2Fhir.Agent -- propose out/full.report.json --focus PV
 
 - **Model and API.** Uses the Claude Messages API (`claude-opus-5-5` by default; `--model` to change), with server-side refusal fallback enabled.
 - **Key.** Needs `ANTHROPIC_API_KEY` from the environment. Without it the agent exits with a message, and nothing else is affected.
-- **Loop.** A manual tool loop with read-only local tools: report, repository source and docs, IG ConceptMaps, synthetic fixtures. A `submit_proposal` tool writes `summary.md`, `change.diff` and `tests.diff` under `proposals/` (git-ignored). **Nothing is applied or committed.** Review, then `git apply`.
+- **Triage and explain: one request, no tools.** The context is assembled locally and deterministically: the report's problems (mapped positions only counted), the IG ConceptMap rows for exactly those fields, and an index of `docs/mapping-decisions.md`. Triage of `full.hl7` is about 8K characters, roughly 2-3K input tokens. A test fails if it grows past 20K characters.
+- **Propose: a short tool loop.** It can read source, IG maps and fixtures, has a turn budget (`--max-turns`, default 6) that the model is told about, and uses prompt caching. A `submit_proposal` tool writes `summary.md`, `change.diff` and `tests.diff` under `proposals/` (git-ignored). **Nothing is applied or committed.** Review, then `git apply`.
+- **Progress.** Each call prints its turn, stop reason, tools used and token counts to stderr.
 - **Why the Messages API?** Every byte sent must pass through our gate, and no session history may be stored remotely. That rules out a hosted agent runtime here.
 
 ### What the agent can send (enforced in code, tested)

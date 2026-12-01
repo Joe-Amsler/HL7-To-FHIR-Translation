@@ -16,25 +16,30 @@ public sealed record AgentResult(string StopReason, int Turns, IReadOnlyList<str
 /// Manual tool loop on the Messages API: send → run requested local tools → send results → … until the model stops.
 /// All traffic goes through <see cref="OutboundGate"/>.
 /// </summary>
-public sealed class AgentRunner(OutboundGate gate, AgentTools tools, string proposalDir, int maxTurns = 12, Action<string>? progress = null)
+public sealed class AgentRunner(OutboundGate gate, AgentTools tools, string proposalDir, int maxTurns = 6, Action<string>? progress = null)
 {
     // Tool arguments worth showing: repository paths, IG map ids, fixture names. Never tool results or proposal text.
     private static readonly string[] ShownArgs = ["path", "id", "name", "title"];
 
     public async Task<AgentResult> Run(AgentTask task, string? focus, IReadOnlyList<Payload> extraContext, CancellationToken ct = default)
     {
-        List<Payload> user = [RepoText.FromCode("task", TaskText(task, focus)), .. extraContext];
+        // Triage and explain get all the context they need up front and answer in ONE call with no tools; only propose,
+        // which must read code, runs a (budgeted) tool loop.
+        var useTools = task == AgentTask.Propose;
+        var turns = useTools ? maxTurns : 1;
+        var definitions = useTools ? tools.Definitions : [];
+        List<Payload> user = [RepoText.FromCode("task", TaskText(task, focus, turns)), .. extraContext];
         gate.Start(RepoText.FromCode("system", SystemPrompt), user);
 
         var finalText = string.Empty;
         long inTokens = 0, outTokens = 0;
         var stop = "max_turns";
         var turn = 0;
-        while (++turn <= maxTurns)
+        while (++turn <= turns)
         {
             var started = DateTime.UtcNow;
-            progress?.Invoke($"turn {turn}/{maxTurns}: waiting for Claude...");
-            var reply = await gate.Send(tools.Definitions, ct).ConfigureAwait(false);
+            progress?.Invoke($"turn {turn}/{turns}: waiting for Claude...");
+            var reply = await gate.Send(definitions, ct).ConfigureAwait(false);
             gate.AddAssistant(reply);
             inTokens += reply.Usage.InputTokens;
             outTokens += reply.Usage.OutputTokens;
@@ -50,7 +55,13 @@ public sealed class AgentRunner(OutboundGate gate, AgentTools tools, string prop
             {
                 var results = calls.Select(tools.Run).ToList();
                 foreach (var r in results.Where(r => r.IsError)) progress?.Invoke($"  tool error returned to the model: {r.Payload.Render().Split('\n')[^1]}");
-                gate.AddToolResults(results);
+                var left = turns - turn;
+                gate.AddToolResults(results, left switch
+                {
+                    1 => RepoText.FromCode("budget", "Budget: this is your LAST turn. Call submit_proposal now with what you have."),
+                    2 => RepoText.FromCode("budget", "Budget: 2 turns left. Stop reading and prepare your submission."),
+                    _ => null,
+                });
                 if (tools.Submitted) progress?.Invoke("  proposal submitted");
                 continue;
             }
@@ -58,10 +69,10 @@ public sealed class AgentRunner(OutboundGate gate, AgentTools tools, string prop
             break; // end_turn, max_tokens, refusal...: stop and keep what was produced
         }
 
-        if (turn > maxTurns)
+        if (turn > turns)
         {
-            turn = maxTurns;
-            progress?.Invoke($"stopped after {maxTurns} turns without a final answer (raise --max-turns to allow more)");
+            turn = turns;
+            progress?.Invoke($"stopped after {turns} turns without a final answer (raise --max-turns to allow more)");
         }
 
         // Always leave something to review: the model's last text, or a note that there was none.
@@ -100,35 +111,37 @@ public sealed class AgentRunner(OutboundGate gate, AgentTools tools, string prop
         will not see field values from real messages, and you should not ask for them. Synthetic test fixtures are available
         through tools when you need concrete examples.
 
-        Ground every mapping statement in the IG: read the relevant ConceptMap with read_ig_map and the current mapper with
-        read_repo_file, and cite the ConceptMap id. Project rules are in CLAUDE.md and every deviation from the IG is in
-        docs/mapping-decisions.md; read them before proposing a change, and if your proposal deviates from the IG, say so and
-        add a decision entry to the diff.
+        Ground every mapping statement in the IG rows you are given (or, when proposing, those you read) and cite the
+        ConceptMap id. Deviations from the IG are recorded in docs/mapping-decisions.md (you get its index); if a proposal
+        deviates from the IG, say so and add a decision entry to the diff. Be concise: the reader is an experienced HL7 v2
+        integration engineer.
 
         Rules your proposals must keep: never invent data (a required FHIR element with no source follows the IG or is
         reported), never silently drop data (every consumed position is claimed, others stay Unmapped), keep site-specific
         behaviour in the site profile, keep output deterministic, and add tests for every change (unit tests in
         tests/V2Fhir.Core.Tests and/or a synthetic golden fixture in tests/V2Fhir.Golden.Tests/testdata).
 
-        When you are done, call submit_proposal once with a reviewer-facing summary (and diffs when you propose a change).
         """;
 
-    private static string TaskText(AgentTask task, string? focus) => task switch
+    private static string TaskText(AgentTask task, string? focus, int turns) => task switch
     {
         AgentTask.Triage => """
-            Task: triage this translation report. Group the errors, warnings and unmapped positions by likely root cause
-            (sender data problem, site configuration gap, missing mapping in this translator, or IG limitation), say which
-            ones block the message, and list concrete next steps in priority order. Do not propose code yet.
+            Task: triage this translation report. Everything you need is below (the report's problems, the IG rows for those
+            fields, and the decision index); there are no tools. Answer in Markdown: group the errors, warnings and unmapped
+            positions by likely root cause (sender data problem, site configuration gap, mapping not implemented yet, or IG
+            limitation), say which block the message, and list next steps in priority order. Do not propose code.
             """,
         AgentTask.Explain => $"""
-            Task: explain the unmapped positions {(focus is null ? "in this report" : $"for {focus}")}: what the v2 field
-            means, what the IG 1.0.0 says about it (or that it is site-defined, for Z-segments), and the options for
-            handling it (map, ignore with a reason in the site profile, or defer), with your recommendation.
+            Task: explain the unmapped positions {(focus is null ? "in this report" : $"for {focus}")}. Everything you need is
+            below; there are no tools. Answer in Markdown: what the v2 field means, what the IG 1.0.0 rows say (or that it is
+            site-defined, for Z-segments), the options (map, ignore with a reason in the site profile, or defer) and your
+            recommendation.
             """,
         AgentTask.Propose => $"""
-            Task: propose a mapping change for {focus ?? "the most important unmapped position in this report"}. Read the IG
-            ConceptMap and the current mapper first. Submit a unified diff of the code or site-profile change and a unified
-            diff adding tests, plus a summary that cites the IG rows and any deviation.
+            Task: propose a mapping change for {focus ?? "the most important unmapped position in this report"}. The report's
+            problems, the relevant IG rows and the decision index are below. You have a budget of {turns} turns: read only the
+            mapper file(s) you need (e.g. src/V2Fhir.Core/Mapping/Segments/PidMapper.cs), then call submit_proposal with a
+            unified diff of the change, a unified diff adding tests, and a short summary citing the IG rows.
             """,
         _ => throw new ArgumentOutOfRangeException(nameof(task)),
     };

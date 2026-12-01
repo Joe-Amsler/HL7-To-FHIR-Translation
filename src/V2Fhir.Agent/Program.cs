@@ -18,7 +18,7 @@ static Command Command(string name, AgentTask task, string description, bool wit
     var focus = new Option<string?>("--focus") { Description = "A field (PID-10), position or segment (ZPI) to focus on" };
     var model = new Option<string>("--model") { Description = "Claude model id", DefaultValueFactory = _ => AgentSettings.DefaultModel };
     var config = new Option<FileInfo>("--config", "-c") { Description = "Site profile used for the translation", DefaultValueFactory = _ => new FileInfo("config/example.site-profile.json") };
-    var maxTurns = new Option<int>("--max-turns") { Description = "Maximum model calls in one run", DefaultValueFactory = _ => 12 };
+    var maxTurns = new Option<int>("--max-turns") { Description = "Maximum model calls for propose (triage and explain always use one call)", DefaultValueFactory = _ => 6 };
     var cmd = new Command(name, description) { report, message, model, config, maxTurns };
     if (withFocus) cmd.Options.Add(focus);
 
@@ -34,15 +34,18 @@ static Command Command(string name, AgentTask task, string description, bool wit
         var repo = RepoRoot();
         var reportFile = parse.GetValue(report)!;
         var messageBytes = parse.GetValue(message) is { } m ? await File.ReadAllBytesAsync(m.FullName, ct) : null;
-        var settings = new AgentSettings(apiKey, parse.GetValue(model)!, Anthropic.Models.Beta.Messages.Effort.High);
+        var settings = new AgentSettings(apiKey, parse.GetValue(model)!, Anthropic.Models.Beta.Messages.Effort.High).For(task);
         var proposals = Path.Combine(repo, "proposals");
         var corpus = SyntheticCorpus.Load(Path.Combine(repo, "tests", "V2Fhir.Golden.Tests", "testdata"));
 
         try
         {
-            var structural = StructuralInfo.FromReport(
-                TranslationReport.FromJson(await File.ReadAllTextAsync(reportFile.FullName, ct)),
-                messageBytes is null ? null : Shapes.FromMessage(messageBytes));
+            var parsedReport = TranslationReport.FromJson(await File.ReadAllTextAsync(reportFile.FullName, ct));
+            var structural = StructuralInfo.FromReport(parsedReport, messageBytes is null ? null : Shapes.FromMessage(messageBytes));
+            var focusValue = withFocus ? parse.GetValue(focus) : null;
+            var fields = StructuralInfo.ProblemFields(parsedReport)
+                .Where(f => focusValue is null || f == focusValue || f.StartsWith(focusValue + "-", StringComparison.Ordinal))
+                .ToList();
 
             // A synthetic fixture may be shown in full; any other message stays local and its values are blocked at transport level.
             var isSynthetic = messageBytes is not null && corpus.Names().Any(n => corpus.TryGet(n)?.Sha256 == SyntheticCorpus.Sha256(messageBytes));
@@ -50,7 +53,8 @@ static Command Command(string name, AgentTask task, string description, bool wit
             using var gate = new OutboundGate(settings, isSynthetic ? new HashSet<string>() : SensitiveValues.FromMessage(messageBytes, profile));
             var tools = new AgentTools(repo, corpus, structural, proposals);
             var runner = new AgentRunner(gate, tools, proposals, parse.GetValue(maxTurns), m => Console.Error.WriteLine(m));
-            var result = await runner.Run(task, withFocus ? parse.GetValue(focus) : null, [structural], ct);
+            var result = await runner.Run(task, focusValue,
+                [structural, ContextBuilder.IgRowsFor(repo, fields), ContextBuilder.DecisionIndex(repo)], ct);
 
             Console.WriteLine($"stop: {result.StopReason} after {result.Turns} turn(s); tokens in {result.InputTokens:N0} / out {result.OutputTokens:N0}");
             foreach (var f in result.Files) Console.WriteLine($"wrote {Path.GetRelativePath(repo, f)}");

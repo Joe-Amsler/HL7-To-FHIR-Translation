@@ -55,7 +55,7 @@ public sealed class EgressTests : IDisposable
         Assert.All(sensitive, v => Assert.DoesNotContain(v, sent, StringComparison.Ordinal));
 
         // ...while structure and repository content did go out.
-        Assert.Contains("PID[1]-11[1].1.1", sent, StringComparison.Ordinal);
+        Assert.Contains("mappedPositionsNotListed", sent, StringComparison.Ordinal);
         Assert.Contains("shape", sent, StringComparison.Ordinal); // value shapes (A9, AxA...) are sent instead of values
         Assert.Contains("MD-002", sent, StringComparison.Ordinal);
         Assert.Contains("TESTPATIENT", sent, StringComparison.Ordinal); // from the allowlisted synthetic fixture
@@ -161,7 +161,7 @@ public sealed class EgressTests : IDisposable
         var tools = new AgentTools(Repo, SyntheticCorpus.Load(TestData), structural, _proposals);
 
         var result = await new AgentRunner(gate, tools, _proposals, maxTurns: 3, progress: lines.Add)
-            .Run(AgentTask.Triage, null, [structural], TestContext.Current.CancellationToken);
+            .Run(AgentTask.Propose, null, [structural], TestContext.Current.CancellationToken);
 
         Assert.Equal("tool_use", result.StopReason);
         Assert.Equal(3, result.Turns);
@@ -171,6 +171,54 @@ public sealed class EgressTests : IDisposable
         Assert.Contains(lines, l => l.StartsWith("stopped after 3 turns", StringComparison.Ordinal));
         Assert.Single(result.Files);
         Assert.True(File.Exists(result.Files[0]));
+    }
+
+    [Fact]
+    public async Task Triage_is_one_small_request_with_no_tools_and_prompt_caching()
+    {
+        var bytes = File.ReadAllBytes(Path.Combine(TestData, "adt_a01", "full.hl7"));
+        var (report, shapes) = Translate(bytes);
+        var fake = new FakeClaude(EndTurn("## Triage"));
+        var structural = StructuralInfo.FromReport(report, shapes);
+        using var gate = new OutboundGate(Settings(), new HashSet<string>(), fake);
+        var tools = new AgentTools(Repo, SyntheticCorpus.Load(TestData), structural, _proposals);
+        var context = new Payload[] { structural, ContextBuilder.IgRowsFor(Repo, StructuralInfo.ProblemFields(report)), ContextBuilder.DecisionIndex(Repo) };
+
+        var result = await new AgentRunner(gate, tools, _proposals).Run(AgentTask.Triage, null, context, TestContext.Current.CancellationToken);
+
+        Assert.Equal("end_turn", result.StopReason);
+        var body = Assert.Single(fake.Bodies);
+        Assert.DoesNotContain("\"tools\"", body, StringComparison.Ordinal);
+        Assert.Contains("cache_control", body, StringComparison.Ordinal);
+        Assert.Contains("[segment-pid-to-patient] -> telecom", body, StringComparison.Ordinal); // IG rows for problem field PID-13
+
+        // Size guard: the whole triage request stays small (measured 8.3K chars ≈ 2-3K tokens for full.hl7; was ~266K tokens as a tool loop).
+        Assert.True(body.Length < 20_000, $"triage request is {body.Length} chars");
+    }
+
+    [Fact]
+    public async Task Propose_gets_a_last_turn_budget_note()
+    {
+        var bytes = Encoding.UTF8.GetBytes(PrivateMessage);
+        var (report, shapes) = Translate(bytes);
+        var fake = new FakeClaude(ToolUse("read_repo_file", """{"path":"CLAUDE.md"}"""));
+        var structural = StructuralInfo.FromReport(report, shapes);
+        using var gate = new OutboundGate(Settings(), SensitiveValues.FromMessage(bytes, Profile()), fake);
+        var tools = new AgentTools(Repo, SyntheticCorpus.Load(TestData), structural, _proposals);
+
+        await new AgentRunner(gate, tools, _proposals, maxTurns: 2).Run(AgentTask.Propose, null, [structural], TestContext.Current.CancellationToken);
+
+        Assert.Contains("LAST turn", fake.Bodies[1], StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Compact_report_lists_only_problems()
+    {
+        var (report, _) = Translate(File.ReadAllBytes(Path.Combine(TestData, "adt_a01", "full.hl7")));
+        var compact = StructuralInfo.FromReport(report).Render();
+        var full = StructuralInfo.FromReport(report, problemsOnly: false).Render();
+        Assert.True(compact.Length * 4 < full.Length, $"compact {compact.Length} vs full {full.Length}");
+        Assert.Contains("mappedPositionsNotListed", compact, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -191,7 +239,7 @@ public sealed class EgressTests : IDisposable
         var structural = StructuralInfo.FromReport(report, shapes);
         using var gate = new OutboundGate(Settings(), SensitiveValues.FromMessage(message, Profile()), fake);
         var tools = new AgentTools(Repo, SyntheticCorpus.Load(TestData), structural, _proposals);
-        return await new AgentRunner(gate, tools, _proposals).Run(AgentTask.Triage, null, [structural], TestContext.Current.CancellationToken);
+        return await new AgentRunner(gate, tools, _proposals, maxTurns: 10).Run(AgentTask.Propose, null, [structural], TestContext.Current.CancellationToken);
     }
 
     private static V2Fhir.Core.Config.SiteProfile Profile() => V2Fhir.Core.Config.SiteProfile.Load(Path.Combine(TestData, "site-profile.json"));

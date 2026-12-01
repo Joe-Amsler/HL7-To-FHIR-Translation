@@ -52,10 +52,21 @@ public sealed partial record StructuralInfo : Payload
     public override string Render() => _json;
 
     /// <param name="shapes">Optional value shapes per position (see <see cref="ValueShape"/>), computed locally.</param>
-    public static StructuralInfo FromReport(TranslationReport report, IReadOnlyDictionary<string, string>? shapes = null)
+    /// <param name="problemsOnly">Send only positions that are not plainly mapped (keeps requests small); mapped ones are counted.</param>
+    public static StructuralInfo FromReport(TranslationReport report, IReadOnlyDictionary<string, string>? shapes = null, bool problemsOnly = true)
     {
         var catalog = IgFieldCatalog.Instance;
-        var fields = report.Fields.Select(f =>
+
+        // Validate EVERY entry first, including ones not sent: a tampered report is refused outright.
+        foreach (var f in report.Fields)
+        {
+            Checked(f.Position, PositionPattern(), "position");
+            Checked(f.Field, FieldKeyPattern(), "field");
+            foreach (var path in f.FhirPaths) SafePath(path);
+        }
+
+        var selected = problemsOnly ? report.Fields.Where(f => f.Status != FieldStatus.Mapped) : report.Fields;
+        var fields = selected.Select(f =>
         {
             var pos = Checked(f.Position, PositionPattern(), "position");
             var info = catalog.Get(Checked(f.Field, FieldKeyPattern(), "field"));
@@ -66,7 +77,7 @@ public sealed partial record StructuralInfo : Payload
                 igFieldName = info?.Name, // from the embedded IG catalog, never from the report text
                 dataType = info?.DataType,
                 length = f.Length,
-                igMapsCovering = info?.IgMaps,
+                igMapsCovering = problemsOnly ? null : info?.IgMaps,
                 mappedTo = f.Status == FieldStatus.Mapped ? f.FhirPaths.Select(SafePath).ToList() : null,
                 shape = shapes is not null && shapes.TryGetValue(pos, out var s) ? Checked(s, ShapePattern(), "shape") : null,
             };
@@ -87,11 +98,18 @@ public sealed partial record StructuralInfo : Payload
                     : throw new EgressViolationException("unknown issue stage"),
                 position = i.Position?.ToString(),
             }).ToList(),
+            mappedPositionsNotListed = problemsOnly ? report.Fields.Count(f => f.Status == FieldStatus.Mapped) : 0,
             unhandledSegments = report.UnhandledSegments.Select(s => Checked(s, PositionPattern(), "segment")).ToList(),
             fields,
         };
         return new StructuralInfo(JsonSerializer.Serialize(doc, Json));
     }
+
+    /// <summary>Field keys (e.g. PID-13) that the agent should get IG context for: issues and non-mapped positions.</summary>
+    public static IReadOnlyList<string> ProblemFields(TranslationReport report) =>
+        report.Fields.Where(f => f.Status != FieldStatus.Mapped).Select(f => f.Field)
+            .Concat(report.Issues.Where(i => i.Position is { Field: > 0 }).Select(i => i.Position!.Value.FieldKey))
+            .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
 
     // FHIR paths are produced by our code; still, allow only path characters so nothing else can ride along.
     private static string SafePath(string p) =>

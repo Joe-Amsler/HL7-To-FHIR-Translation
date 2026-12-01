@@ -60,18 +60,20 @@ public sealed class OutboundGate : IDisposable
         _messages.Add(new BetaAssistantMessageParam { Content = blocks });
     }
 
-    /// <summary>Adds the results of one turn's tool calls, all in one user message. Each result is a typed payload.</summary>
-    public void AddToolResults(IReadOnlyList<ToolOutcome> results)
+    /// <summary>
+    /// Adds the results of one turn's tool calls, all in one user message. Each result is a typed payload; an optional note
+    /// (repository-defined text, e.g. a turn-budget reminder) follows the results in the same message.
+    /// </summary>
+    public void AddToolResults(IReadOnlyList<ToolOutcome> results, RepoText? note = null)
     {
-        _messages.Add(new BetaUserMessageParam
+        List<BetaContentBlockParam> content = [.. results.Select(r => (BetaContentBlockParam)new BetaToolResultBlockParam
         {
-            Content = results.Select(r => (BetaContentBlockParam)new BetaToolResultBlockParam
-            {
-                ToolUseID = r.ToolUseId,
-                Content = r.Payload.Render(),
-                IsError = r.IsError,
-            }).ToList(),
-        });
+            ToolUseID = r.ToolUseId,
+            Content = r.Payload.Render(),
+            IsError = r.IsError,
+        })];
+        if (note is not null) content.Add(new BetaTextBlockParam { Text = note.Render() });
+        _messages.Add(new BetaUserMessageParam { Content = content });
     }
 
     public Task<BetaMessage> Send(IReadOnlyList<BetaToolUnion> tools, CancellationToken ct = default) =>
@@ -82,8 +84,11 @@ public sealed class OutboundGate : IDisposable
                 MaxTokens = 16000,
                 System = _system,
                 Messages = [.. _messages],
-                Tools = [.. tools],
+                Tools = tools.Count > 0 ? [.. tools] : null,
                 OutputConfig = new BetaOutputConfig { Effort = _settings.Effort },
+
+                // Automatic prompt caching: each turn re-sends the conversation, so the unchanged prefix is read from cache.
+                CacheControl = new BetaCacheControlEphemeral(),
                 Betas = ["server-side-fallback-2026-07-01"],
                 Fallbacks = new Default(),
             },
@@ -102,7 +107,13 @@ public sealed record ToolOutcome(string ToolUseId, Payload Payload, bool IsError
 public sealed record AgentSettings(string ApiKey, string Model, Anthropic.Models.Beta.Messages.Effort Effort)
 {
     public const string DefaultModel = "claude-opus-5-5";
+
+    /// <summary>Returns settings with the effort for a task: medium for triage/explain, high for proposing code.</summary>
+    public AgentSettings For(V2Fhir.Agent.AgentTask task) =>
+        this with { Effort = task == V2Fhir.Agent.AgentTask.Propose ? Anthropic.Models.Beta.Messages.Effort.High : Anthropic.Models.Beta.Messages.Effort.Medium };
 }
+
+
 
 /// <summary>Transport-level check: refuses any outbound request whose body contains a sensitive value.</summary>
 public sealed class EgressScanHandler(IReadOnlySet<string> sensitive, HttpMessageHandler inner) : DelegatingHandler(inner)
